@@ -1,14 +1,91 @@
-# Setup and troubleshooting
+# Set up Char for an agent
 
-1. Use a Char desktop release with **Settings → Account → Cloud access for agents**.
-2. Sign in, select up to 50 pages, and choose **Share selected pages** after reading the disclosure. Each selected page must contain at most 65,536 characters of Markdown.
-3. Install this plugin in Codex, Claude Code, or Cursor. On connection, sign in to Char and grant read access.
-4. Run `get_status`, then `search` with an empty query to confirm uploaded pages are available.
+Char's MCP server is hosted, so nothing runs on the user's computer. Add the server, have the user sign in to Char, check the connection, then install the Char skill.
 
-The plugin requires no installed CLI, API key, or running desktop to read existing snapshots. The publishing desktop must run to upload new changes. It uploads periodically while signed in; another device can take over by saving its selection.
+## 1. Add the MCP server
 
-If a page is missing, select it in Char and check the last upload time. If sign-in fails, reconnect the Char MCP account. Never request the user's session cookies, OAuth tokens, or recovery key in chat.
+- **URL:** `https://api.char.com/v2/mcp`
+- **Transport:** Streamable HTTP
+- **Sign-in:** OAuth with PKCE. An unauthenticated request gets HTTP 401 with a `WWW-Authenticate` header naming `https://api.char.com/v2/.well-known/oauth-protected-resource/mcp`. That document names the authorization server, `https://auth.char.com`, which supports dynamic client registration. Clients with MCP OAuth support handle this themselves: the user signs in to Char in a browser and approves access.
 
-To revoke all access, choose **Turn off and delete cloud copies** in Char and wait for confirmation. Disconnecting one OAuth client stops that client's access but does not remove copies still shared with other authorized clients. Signing out of the desktop stops uploads; it does not revoke existing cloud sharing.
+In Char, **Settings → Apps** has Claude Code, Cursor, ChatGPT (Codex) and OpenCode. Choosing one writes the configuration below for the user.
 
-For an explicitly requested local workflow, Char Nightly 0.0.1-nightly.80 or newer includes `char-nightly mcp` and the commands in the [CLI reference](cli.md). This is a separate local stdio server and does not share the hosted server's tool contract.
+| Client                        | Add the server                                                                                                                           | Sign in                                                   |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Claude Code                   | `claude mcp add --transport http --scope user char https://api.char.com/v2/mcp`                                                          | Run `/mcp` in Claude Code, pick `char`, then authenticate |
+| Codex                         | `codex mcp add char --url https://api.char.com/v2/mcp`                                                                                   | `codex mcp login char`                                    |
+| Cursor                        | Add `"char": { "type": "http", "url": "https://api.char.com/v2/mcp" }` to `mcpServers` in `~/.cursor/mcp.json`                           | Sign in from the `char` entry in Cursor's MCP settings    |
+| OpenCode                      | Add `"char": { "type": "remote", "url": "https://api.char.com/v2/mcp", "enabled": true }` to `mcp` in `~/.config/opencode/opencode.json` | `opencode mcp auth char`                                  |
+| Claude (web and desktop apps) | Settings → Connectors → Add custom connector, with the URL above                                                                         | Connect, then sign in to Char                             |
+| ChatGPT                       | Add a custom MCP connector (developer mode) with the URL above and OAuth                                                                 | Connect, then sign in to Char                             |
+
+Any other client that speaks Streamable HTTP with MCP OAuth:
+
+```json
+{
+  "mcpServers": {
+    "char": { "type": "http", "url": "https://api.char.com/v2/mcp" }
+  }
+}
+```
+
+## 2. Choose access
+
+| Scope          | Allows                                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| `char:read`    | Required. Read Pages, meetings and transcripts, todos, contacts, chats, Schedules, Skills and History     |
+| `char:write`   | Create and edit Pages, todos, contacts and projects, suggest work, and add to History                     |
+| `char:delete`  | Delete Pages, contacts and todos, and merge contacts                                                      |
+| `char:charlie` | Change what Charlie does on its own (Skills, Schedules), and run Schedules, which uses the user's credits |
+
+Clients ask for read access when they first connect. When a call needs more, it gets HTTP 403 with `error="insufficient_scope"` and a `scope` naming what is missing. A client that supports step-up then asks the user to approve it; with any other client, remove the connection and add it again.
+
+## 3. Check the connection
+
+Call `agenda_get {}`. A working connection answers with the user's local date and time and their next events. Then `tools_read {"name": "pages_list", "arguments": {}}` lists the most recently edited Pages.
+
+Check the tool list too: the tools your client loaded from Char, which is the server's `tools/list`. Char lists 20 tools by default, among them `tools_search`, `tools_read`, `tools_write` and `tools_delete`, which find and run the rest. The skill's recipes use `agenda_get`, `pages_search`, `pages_read`, `pages_create`, `pages_edit`, `todos_list`, `todos_add`, `pages_set_todo_status`, `todos_suggest`, `meetings_list`, `meetings_get`, `meetings_get_transcript`, `contacts_search`, `contacts_get`, `history_read_day` and `tools_read`. If one is missing, the server you reached doesn't offer it: tell the user which tool is missing instead of calling it.
+
+If a call fails:
+
+- **401 "Sign in to Char."**: the sign-in expired or never finished. Sign in again from the client.
+- **403 `insufficient_scope`**: approve, or reconnect with, the scope the error names.
+- **"Char is temporarily unavailable."**: retry later.
+
+## 4. Install the skill
+
+The Char skill teaches an agent what Pages, Home, daily pages, todos and History are, and which tool calls do what. Its files are public:
+
+- `https://char.com/skills/char/SKILL.md`
+- `https://char.com/skills/char/references/setup.md`
+- `https://char.com/skills/char/references/mcp.md`
+- `https://char.com/skills/char/references/cli.md`
+
+Save them as a folder named `char`, with the references in a `references` subfolder, in the agent's skill directory:
+
+| Client           | Skill directory                                                   |
+| ---------------- | ----------------------------------------------------------------- |
+| Claude Code      | `~/.claude/skills/char/` (or `.claude/skills/char/` in a project) |
+| Codex            | `~/.codex/skills/char/`                                           |
+| Cursor           | `~/.cursor/skills/char/`                                          |
+| OpenCode         | `~/.config/opencode/skills/char/`                                 |
+| Claude apps      | Zip the `char` folder and upload it as a custom skill             |
+| No skill support | Add `SKILL.md` to the agent's instructions                        |
+
+For example, for Claude Code:
+
+```sh
+mkdir -p ~/.claude/skills/char/references
+curl -fsSL -o ~/.claude/skills/char/SKILL.md https://char.com/skills/char/SKILL.md
+for file in setup mcp cli; do
+  curl -fsSL -o ~/.claude/skills/char/references/$file.md https://char.com/skills/char/references/$file.md
+done
+```
+
+Char shows the same files under **Settings → Skills → Use Char in other agents**.
+
+## On the user's Mac
+
+With Char signed in on a Mac, the `char` CLI reads and edits the same Pages and can read History. The user installs it from **Settings → Apps → Char CLI**. See the [CLI reference](cli.md).
+
+Never ask the user to paste session cookies, OAuth tokens or passwords into a chat.

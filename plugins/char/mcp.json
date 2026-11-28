@@ -2,7 +2,7 @@
   "mcpServers": {
     "char": {
       "type": "http",
-      "url": "https://char.com/api/mcp"
+      "url": "https://api.char.com/v2/mcp"
     }
   }
 }

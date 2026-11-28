@@ -1,55 +1,81 @@
-# Char plugin
+# Char MCP Plugin & Skill
 
 <img src="plugins/char/assets/icon.png" width="96" height="96" alt="Char">
 
-Official Char plugin for Codex, Claude Code, Cursor, and compatible agents. Search and read the pages you explicitly share through Char's hosted MCP service.
+Official hosted MCP server plugin and agent skill for **[Char](https://char.com)** — the AI notepad for Mac that turns Pages, meetings, voice notes, and Awareness into persistent shared memory for your AI agents.
 
-## Setup
+Connect **Claude Code, Codex, Cursor, OpenCode, Claude, and ChatGPT** to your Char workspace over Streamable HTTP with OAuth PKCE — no local server, API keys, or manual markdown sync required.
 
-1. In Char, open **Settings → Account → Cloud access for agents**.
-2. Select pages and choose **Share selected pages**. This uploads copies that Char and authorized agents can read, separately from encrypted device sync.
-3. Install the plugin and sign in to Char when the agent requests access.
+- **Hosted MCP URL:** `https://api.char.com/v2/mcp` (Streamable HTTP, OAuth with PKCE)
+- **Setup guide:** [char.com/skills/char/references/setup.md](https://char.com/skills/char/references/setup.md)
+- **Handbook:** [docs.char.com/connect-agents](https://docs.char.com/connect-agents)
+- **Website:** [char.com](https://char.com)
 
-Agents can read uploaded pages while Char is closed. Updates upload from the publishing desktop while Char is running. The cloud plugin does not require a local CLI or MCP process.
+## Quick setup
 
-## Codex
+In Char on Mac, open **Settings → Apps** and choose Claude Code, Cursor, ChatGPT (Codex), or OpenCode to configure automatically, or add the server directly:
+
+### Claude Code
 
 ```sh
-codex plugin marketplace add fastrepl/char-plugin
-codex plugin add char@fastrepl-char
+claude mcp add --transport http --scope user char https://api.char.com/v2/mcp
 ```
 
-Start a new task after installation so Codex loads the plugin.
-
-## Claude Code
+Or via marketplace plugin:
 
 ```text
 /plugin marketplace add fastrepl/char-plugin
 /plugin install char@fastrepl-char
 ```
 
-## Cursor and other clients
+Run `/mcp` in Claude Code, pick `char`, and sign in with OAuth.
 
-This repository includes a Cursor marketplace manifest and a portable plugin at [`plugins/char`](plugins/char). For direct MCP configuration:
+### Codex
+
+```sh
+codex mcp add char --url https://api.char.com/v2/mcp
+codex mcp login char
+```
+
+Or via marketplace plugin:
+
+```sh
+codex plugin marketplace add fastrepl/char-plugin
+codex plugin add char@fastrepl-char
+```
+
+### Cursor, OpenCode, Claude & ChatGPT
+
+Add to `~/.cursor/mcp.json` or any Streamable HTTP MCP client:
 
 ```json
 {
   "mcpServers": {
-    "char": { "type": "http", "url": "https://char.com/api/mcp" }
+    "char": {
+      "type": "http",
+      "url": "https://api.char.com/v2/mcp"
+    }
   }
 }
 ```
 
-The shared skill can also be installed from [`plugins/char/skills/char`](plugins/char/skills/char).
+- **OpenCode:** add `"char": { "type": "remote", "url": "https://api.char.com/v2/mcp", "enabled": true }` to `~/.config/opencode/opencode.json` and run `opencode mcp auth char`.
+- **Claude (web & desktop):** Settings → Connectors → Add custom connector → `https://api.char.com/v2/mcp`.
+- **ChatGPT:** Add a custom MCP connector with `https://api.char.com/v2/mcp` and OAuth.
 
-## Tools and data
+## Tools and scopes
 
-- `get_status` reports sharing status and the last upload time.
-- `search` finds shared cloud pages.
-- `export_page` returns a page snapshot as Markdown without changing it.
+Char's hosted MCP server exposes 20 default tools plus dynamic tool search (`tools_search`, `tools_read`, `tools_write`, `tools_delete`) covering Pages, daily pages, meetings and transcripts, todos, contacts, chats, Schedules, Skills, and History:
 
-These tools are read-only. Only selected pages are uploaded; attachment files and recordings are excluded. Results include `publishedAt` so agents can report freshness. Local deletion removes a cloud copy on the next successful upload. **Turn off and delete cloud copies** revokes sharing when the server confirms it. Signing out stops updates but does not delete existing cloud copies.
+| Scope          | Access                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| `char:read`    | Search and read Pages, daily pages, meetings and transcripts, todos, contacts, chats, and History |
+| `char:write`   | Create and edit Pages, add/complete/suggest todos, update contacts and projects, add to History  |
+| `char:delete`  | Delete Pages, contacts, and todos, and merge contacts                                            |
+| `char:charlie` | Manage and run Schedules and Skills                                                              |
 
-See [setup](plugins/char/skills/char/references/setup.md) and [MCP inputs](plugins/char/skills/char/references/mcp.md). The [local CLI](plugins/char/skills/char/references/cli.md) remains a separate optional workflow for local data and editing.
+See the full [setup guide](plugins/char/skills/char/references/setup.md), [MCP reference](plugins/char/skills/char/references/mcp.md), and [Char CLI reference](plugins/char/skills/char/references/cli.md).
 
-Version 0.2.0 replaces the local stdio connection used by 0.1.x. Existing installations must update the plugin and complete Char OAuth sign-in.
+## Version 0.4.0
+
+Updates the hosted MCP endpoint from `https://char.com/api/mcp` (`0.2.x`, read-only) to `https://api.char.com/v2/mcp` (full read/write/delete/Schedule scopes with PKCE OAuth and dynamic client registration via `https://auth.char.com`) and ships the updated Char agent skill.

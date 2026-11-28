@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fastrepl/char",
+  "title": "Char",
+  "description": "Hosted OAuth MCP server for Char, the AI notepad for Mac. Read and write Pages, daily pages, meetings, transcripts, todos, contacts, and History across Claude Code, Codex, Cursor, OpenCode, Claude, and ChatGPT.",
+  "version": "0.4.0",
+  "websiteUrl": "https://char.com",
+  "repository": {
+    "url": "https://github.com/fastrepl/char-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.char.com/v2/mcp"
+    }
+  ]
+}

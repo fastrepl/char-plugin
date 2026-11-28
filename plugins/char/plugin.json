@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "char",
-  "version": "0.2.1",
-  "description": "Search and read explicitly shared Char cloud pages through authenticated MCP.",
+  "version": "0.4.0",
+  "description": "Find, read and write the user's Char Pages, daily pages, meetings and todos through Char's hosted MCP.",
   "author": {
     "name": "Fastrepl",
     "url": "https://char.com"
   },
-  "homepage": "https://github.com/fastrepl/char-plugin#readme",
+  "homepage": "https://char.com/skills/char/references/setup.md",
   "repository": "https://github.com/fastrepl/char-plugin",
   "license": "GPL-3.0-only",
-  "keywords": ["notes", "pages", "mcp", "cloud"]
+  "keywords": ["notes", "pages", "todos", "meetings", "mcp"]
 }

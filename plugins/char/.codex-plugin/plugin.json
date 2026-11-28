@@ -1,26 +1,35 @@
 {
   "name": "char",
-  "version": "0.2.1",
-  "description": "Search and read explicitly shared Char cloud pages through authenticated MCP.",
+  "version": "0.4.0",
+  "description": "Find, read and write the user's Char Pages, daily pages, meetings and todos through Char's hosted MCP.",
   "author": {
     "name": "Fastrepl",
     "url": "https://char.com"
   },
-  "homepage": "https://github.com/fastrepl/char-plugin#readme",
+  "homepage": "https://char.com/skills/char/references/setup.md",
   "repository": "https://github.com/fastrepl/char-plugin",
   "license": "GPL-3.0-only",
-  "keywords": ["notes", "pages", "mcp", "cloud"],
+  "keywords": ["notes", "pages", "todos", "meetings", "mcp"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Char",
-    "shortDescription": "Read your shared Char notes",
-    "longDescription": "Search and read the Char pages you explicitly share with agents. Connect your Char account with OAuth. Cloud snapshots remain available while the desktop app is closed.",
+    "shortDescription": "Use your Char Pages and todos",
+    "longDescription": "Find and read your Char Pages, daily pages and meeting transcripts, keep your todos, and write to your Pages. Sign in with your Char account; the server is hosted, so it works while the Char app is closed.",
     "developerName": "Fastrepl",
     "category": "Productivity",
-    "capabilities": ["Search shared pages", "Read page Markdown"],
+    "capabilities": [
+      "Search and read Pages",
+      "Read meeting transcripts",
+      "Add and complete todos",
+      "Create and edit Pages"
+    ],
     "websiteURL": "https://char.com",
-    "defaultPrompt": ["Find my notes about the launch.", "Summarize my daily page in Char."],
+    "defaultPrompt": [
+      "Find my notes about the launch in Char.",
+      "What did I decide in yesterday's meetings?",
+      "Add a todo in Char to send the deck tomorrow."
+    ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
     "logoDark": "./assets/icon.png"
