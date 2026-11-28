@@ -17,3 +17,7 @@ With `char:read`, the agent can search and read every live Page in the account, 
 ## Branding
 
 The bundled square Char icon is used by Codex. Cursor uses the same published icon by URL.
+
+## Privacy Policy
+
+See the [Char Privacy Policy](https://char.com/privacy) and [Terms of Service](https://char.com/terms).
