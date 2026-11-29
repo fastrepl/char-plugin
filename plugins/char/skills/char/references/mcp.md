@@ -48,7 +48,7 @@ Skills are Pages too. A write that names a Skill's Page, through any tool, needs
 
 ## Found with tools_search
 
-- **Pages**: `pages_list`, `pages_check_revision`, `pages_links`, `pages_list_versions`, `pages_read_version`, `pages_restore_version`, `pages_rename_note`, `pages_set_appearance`, `pages_propose_edits` (a Scratchpad the user applies or discards), `pages_delete`.
+- **Pages**: `pages_list`, `pages_check_revision`, `pages_links`, `pages_list_versions`, `pages_read_version`, `pages_restore_version`, `pages_rename_note`, `pages_set_appearance`, `pages_edit_blocks` / `pages_replace_note` (direct in-place Page edits, reversible from Page version history), `pages_delete`.
 - **Todos**: `pages_complete_todo_with_result`, `pages_rename_todo`, `pages_set_todo_due`, `pages_move_todo`, `pages_move_todo_to_page`, `todos_delete`.
 - **Meetings**: `meetings_file_follow_ups`.
 - **Contacts and entity pages**: `entities_read`, `contacts_create`, `contacts_update`, `entities_set_property`, `entities_add_identifier`, `entities_remove_identifier`, `contacts_merge`, `contacts_delete`.
@@ -78,9 +78,9 @@ The read tools cover every live Page in the signed-in account: Home, daily pages
 - `delete` with a `blockId`.
 - `move`, `set-collapsed` and `remove-card` go in a call of their own.
 
-Pass `sourceRevision` for `replace`, `insert-after` and `delete`; the edit is refused if the Page changed since, from any device: read it again and retry. Edits land as suggestions the user accepts or undoes. A block edit can't add a Page chip; `pages_create` turns each bare `char://page/<pageId>` in its Markdown into one. `pages_delete` refuses a meeting's Page, which the user deletes in Char.
+Pass `sourceRevision` for `replace`, `insert-after` and `delete`; the edit is refused if the Page changed since, from any device: read it again and retry. Edits apply directly to the Page in place and are recorded in Page version history so the user can review or restore earlier versions. A block edit can't add a Page chip; `pages_create` turns each bare `char://page/<pageId>` in its Markdown into one. `pages_delete` refuses a meeting's Page, which the user deletes in Char.
 
-A tool that adds something (`pages_create`, `todos_add`, `todos_suggest`, `pages_propose_edits`, `meetings_file_follow_ups`, `contacts_create`, `history_remember`, `schedules_create`, `schedules_run_now`) requires a `requestId`. Every other write takes one too. A retry with the same `requestId` from the same app has one effect. Writes sync to every device.
+A tool that adds something (`pages_create`, `todos_add`, `todos_suggest`, `meetings_file_follow_ups`, `contacts_create`, `history_remember`, `schedules_create`, `schedules_run_now`) requires a `requestId`. Every other write takes one too. A retry with the same `requestId` from the same app has one effect. Writes sync to every device.
 
 A Schedule an agent creates is a proposal the user turns on in Char. `history_remember` adds what the user asked you to remember; it can't correct what History holds.
 
