@@ -33,16 +33,16 @@ Any other client that speaks Streamable HTTP with MCP OAuth:
 
 | Scope          | Allows                                                                                                    |
 | -------------- | --------------------------------------------------------------------------------------------------------- |
-| `char:read`    | Required. Read Pages, meetings and transcripts, todos, contacts, chats, Schedules, Skills and History     |
-| `char:write`   | Create and edit Pages, todos, contacts and projects, suggest work, and add to History                     |
-| `char:delete`  | Delete Pages, contacts and todos, and merge contacts                                                      |
+| `char:read`    | Required. Read pages, meetings and transcripts, todos, contacts, chats, Schedules, Skills and History     |
+| `char:write`   | Create and edit pages, todos, contacts and projects, suggest work, and add to History                     |
+| `char:delete`  | Delete pages, contacts and todos, and merge contacts                                                      |
 | `char:charlie` | Change what Charlie does on its own (Skills, Schedules), and run Schedules, which uses the user's credits |
 
 Clients ask for read access when they first connect. When a call needs more, it gets HTTP 403 with `error="insufficient_scope"` and a `scope` naming what is missing. A client that supports step-up then asks the user to approve it; with any other client, remove the connection and add it again.
 
 ## 3. Check the connection
 
-Call `agenda_get {}`. A working connection answers with the user's local date and time and their next events. Then `tools_read {"name": "pages_list", "arguments": {}}` lists the most recently edited Pages.
+Call `agenda_get {}`. A working connection answers with the user's local date and time and their next events. Then `tools_read {"name": "pages_list", "arguments": {}}` lists the most recently edited pages.
 
 Check the tool list too: the tools your client loaded from Char, which is the server's `tools/list`. Char lists 20 tools by default, among them `tools_search`, `tools_read`, `tools_write` and `tools_delete`, which find and run the rest. The skill's recipes use `agenda_get`, `pages_search`, `pages_read`, `pages_create`, `pages_edit`, `todos_list`, `todos_add`, `pages_set_todo_status`, `todos_suggest`, `meetings_list`, `meetings_get`, `meetings_get_transcript`, `contacts_search`, `contacts_get`, `history_read_day` and `tools_read`. If one is missing, the server you reached doesn't offer it: tell the user which tool is missing instead of calling it.
 
@@ -54,7 +54,7 @@ If a call fails:
 
 ## 4. Install the skill
 
-The Char skill teaches an agent what Pages, Home, daily pages, todos and History are, and which tool calls do what. Its files are public:
+The Char skill teaches an agent what pages, Home, daily pages, todos and History are, and which tool calls do what. Its files are public:
 
 - `https://char.com/skills/char/SKILL.md`
 - `https://char.com/skills/char/references/setup.md`
@@ -86,6 +86,6 @@ Char shows the same files under **Settings → Skills → Use Char in other agen
 
 ## On the user's Mac
 
-With Char signed in on a Mac, the `char` CLI reads and edits the same Pages and can read History. The user installs it from **Settings → Apps → Char CLI**. See the [CLI reference](cli.md).
+With Char signed in on a Mac, the `char` CLI reads and edits the same pages and can read History. The user installs it from **Settings → Apps → Char CLI**. See the [CLI reference](cli.md).
 
 Never ask the user to paste session cookies, OAuth tokens or passwords into a chat.

@@ -2,7 +2,7 @@
 
 <img src="assets/icon.png" width="96" height="96" alt="Char">
 
-Connects an agent to Char's hosted MCP at `https://api.char.com/v2/mcp` and installs the Char skill, which teaches the agent what Home, Pages, daily pages, entity pages and todos are and which tool calls do what. Claude Code, Codex and Cursor manifests point to the same server and skill.
+Connects an agent to Char's hosted MCP at `https://api.char.com/v2/mcp` and installs the Char skill, which teaches the agent what Home, pages, daily pages, entity pages and todos are and which tool calls do what. Claude Code, Codex and Cursor manifests point to the same server and skill.
 
 ## Setup
 
@@ -12,7 +12,7 @@ Char also serves the skill files publicly, from this folder, at `https://char.co
 
 ## Data and tools
 
-With `char:read`, the agent can search and read every live Page in the account, meetings and their transcripts, todos, contacts, chats, Schedules and History. With `char:write` it can create Pages and edit their blocks, add, complete and suggest todos, and add to History. `char:delete` lets it delete Pages, contacts and todos, and `char:charlie` lets it change Skills and Schedules. Writes sync to every device. See the [MCP reference](skills/char/references/mcp.md) and the [CLI reference](skills/char/references/cli.md).
+With `char:read`, the agent can search and read every live page in the account, meetings and their transcripts, todos, contacts, chats, Schedules and History. With `char:write` it can create pages and edit their blocks, add, complete and suggest todos, and add to History. `char:delete` lets it delete pages, contacts and todos, and `char:charlie` lets it change Skills and Schedules. Writes sync to every device. See the [MCP reference](skills/char/references/mcp.md) and the [CLI reference](skills/char/references/cli.md).
 
 ## Branding
 
