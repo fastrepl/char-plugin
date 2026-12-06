@@ -54,7 +54,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 - **Contacts and entity pages**: `entities_read`, `contacts_create`, `contacts_update`, `entities_set_property`, `entities_add_identifier`, `entities_remove_identifier`, `contacts_merge`, `contacts_delete`.
 - **Chats**: `chats_list`, `chats_rename`, `chats_set_read_state`, `chats_archive`, `chats_restore`.
 - **History**: `history_search`, `history_read_atom`, `memory_inspect_source`.
-- **Schedules**: `schedules_list`, `schedules_get`, `schedules_history`, `reminders_list_upcoming`, `schedules_create`, `schedules_update`, `schedules_pause`, `schedules_resume`, `schedules_run_now`, `schedules_archive`.
+- **Schedules**: `schedules_list`, `schedules_get`, `schedules_history`, `reminders_list_upcoming`, `schedules_create`, `schedules_update`, `schedules_pause`, `schedules_resume`, `schedules_run_now`, `schedules_cancel`.
 - **Skills**: `skills_list`, `skills_read`, `skills_save`, `skills_set_enabled`.
 
 ## Pages
