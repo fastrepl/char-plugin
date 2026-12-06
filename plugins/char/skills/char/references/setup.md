@@ -42,9 +42,9 @@ Clients ask for read access when they first connect. When a call needs more, it 
 
 ## 3. Check the connection
 
-Call `agenda_get {}`. A working connection answers with the user's local date and time and their next events. Then `tools_read {"name": "pages_list", "arguments": {}}` lists the most recently edited pages.
+Call `tools_read {"name": "pages_list", "arguments": {}}`. A working connection lists the user's most recently edited pages.
 
-Check the tool list too: the tools your client loaded from Char, which is the server's `tools/list`. Char lists 20 tools by default, among them `tools_search`, `tools_read`, `tools_write` and `tools_delete`, which find and run the rest. The skill's recipes use `agenda_get`, `pages_search`, `pages_read`, `pages_create`, `pages_edit`, `todos_list`, `todos_add`, `pages_set_todo_status`, `todos_suggest`, `meetings_list`, `meetings_get`, `meetings_get_transcript`, `contacts_search`, `contacts_get`, `history_read_day` and `tools_read`. If one is missing, the server you reached doesn't offer it: tell the user which tool is missing instead of calling it.
+Check the tool list too: the tools your client loaded from Char, which is the server's `tools/list`. Char lists its everyday tools by default, among them `tools_search`, `tools_read`, `tools_write` and `tools_delete`, which find and run the rest. The skill's recipes use `agenda_get`, `pages_search`, `pages_read`, `pages_create`, `pages_edit`, `todos_list`, `todos_add`, `pages_set_todo_status`, `todos_suggest`, `meetings_list`, `meetings_get`, `meetings_get_transcript`, `contacts_search`, `contacts_get`, `history_read_day` and `tools_read`. If one is missing, the server you reached doesn't offer it: tell the user which tool is missing instead of calling it.
 
 If a call fails:
 

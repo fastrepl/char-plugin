@@ -21,34 +21,34 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 ## Listed by default
 
-| Tool                      | Scope         | What it does                                                                                                                      |
-| ------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `agenda_get`              | `char:read`   | The user's local date and time, and today's and tomorrow's events                                                                 |
-| `calendar_list_events`    | `char:read`   | Events from the user's connected calendars                                                                                        |
-| `pages_search`            | `char:read`   | Pages whose title or text contains the query, with a snippet                                                                      |
-| `pages_read`              | `char:read`   | A page's Markdown with a block ID marker before each top-level block, its todos and `sourceRevision`; `nextOffset` for long pages |
-| `pages_create`            | `char:write`  | A new page from a title and Markdown                                                                                              |
-| `pages_edit`              | `char:write`  | Append, replace, insert after or delete top-level blocks, 1–16 per call                                                           |
-| `todos_list`              | `char:read`   | Open todos across pages, by `due` or a `from`/`to` day range                                                                      |
-| `todos_add`               | `char:write`  | An open todo at the end of a page                                                                                                 |
-| `pages_set_todo_status`   | `char:write`  | Marks a todo done or open again                                                                                                   |
-| `todos_suggest`           | `char:write`  | Files suggested work at the top of Home, the way a meeting's follow-ups are                                                       |
-| `meetings_list`           | `char:read`   | Meetings by title words or date, latest first                                                                                     |
-| `meetings_get`            | `char:read`   | What was written in a meeting, its summary, participants and calendar event                                                       |
-| `meetings_get_transcript` | `char:read`   | A meeting's transcript, one `[m:ss] Speaker: text` line per segment                                                               |
-| `contacts_search`         | `char:read`   | People, organizations, projects or meetings by name                                                                               |
-| `contacts_get`            | `char:read`   | One person or organization contact                                                                                                |
-| `history_read_day`        | `char:read`   | History day by day, with each part of the day's summary and its atoms                                                             |
-| `tools_search`            | `char:read`   | Finds the other tools by words; each result has its kind, scope and `inputSchema`                                                 |
-| `tools_read`              | `char:read`   | Runs a read tool found with `tools_search`                                                                                        |
-| `tools_write`             | `char:write`  | Runs a write tool found with `tools_search`                                                                                       |
-| `tools_delete`            | `char:delete` | Runs a delete tool found with `tools_search`                                                                                      |
+| Tool                      | Scope         | What it does                                                                                                                |
+| ------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `agenda_get`              | `char:read`   | The user's local date and time, and today's and tomorrow's events                                                           |
+| `calendar_list_events`    | `char:read`   | Events from the user's connected calendars                                                                                  |
+| `pages_search`            | `char:read`   | Pages whose title or text contains the query, with a snippet                                                                |
+| `pages_read`              | `char:read`   | A page's Markdown with a block ID marker before each top-level block, its todos and `revision`; `nextOffset` for long pages |
+| `pages_create`            | `char:write`  | A new page from a title and Markdown                                                                                        |
+| `pages_edit`              | `char:write`  | Append, replace, insert after, delete, move or collapse top-level blocks, 1–64 per call                                     |
+| `todos_list`              | `char:read`   | A page's todos with their task IDs, and the page's `revision`                                                               |
+| `todos_add`               | `char:write`  | An open todo at the end of a page                                                                                           |
+| `pages_set_todo_status`   | `char:write`  | Marks a todo done or open again                                                                                             |
+| `todos_suggest`           | `char:write`  | Suggests a todo on a page, which the user accepts or dismisses in Char                                                      |
+| `meetings_list`           | `char:read`   | Meetings by title words or date, latest first                                                                               |
+| `meetings_get`            | `char:read`   | What was written in a meeting, its summary, participants and calendar event                                                 |
+| `meetings_get_transcript` | `char:read`   | A meeting's transcript, one `[m:ss] Speaker: text` line per segment                                                         |
+| `contacts_search`         | `char:read`   | People, organizations, projects or meetings by name                                                                         |
+| `contacts_get`            | `char:read`   | One person or organization contact                                                                                          |
+| `history_read_day`        | `char:read`   | History day by day, with each part of the day's summary and its atoms                                                       |
+| `tools_search`            | `char:read`   | Finds the other tools by words; each result has its kind, scope and `inputSchema`                                           |
+| `tools_read`              | `char:read`   | Runs a read tool found with `tools_search`                                                                                  |
+| `tools_write`             | `char:write`  | Runs a write tool found with `tools_search`                                                                                 |
+| `tools_delete`            | `char:delete` | Runs a delete tool found with `tools_search`                                                                                |
 
 `tools_read`, `tools_write` and `tools_delete` take `{"name": "<tool>", "arguments": {...}}`. Each runs only its own kind of tool, so a client's approval prompt matches what the call does. A client with its own tool search can list every tool at once from `https://api.char.com/mcp?tools=all`.
 
 ## Found with tools_search
 
-- **Pages**: `pages_list`, `pages_check_revision`, `pages_links`, `pages_list_versions`, `pages_read_version`, `pages_restore_version`, `pages_rename_note`, `pages_set_appearance`, `pages_edit_blocks` / `pages_replace_note` (direct in-place page edits, reversible from page version history), `pages_delete`.
+- **Pages**: `pages_list`, `pages_check_revision`, `pages_links`, `pages_list_versions`, `pages_read_version`, `pages_restore_version`, `pages_ensure_daily`, `pages_rename_note`, `pages_set_appearance`, `pages_move_blocks`, `pages_delete`.
 - **Todos**: `pages_complete_todo_with_result`, `pages_rename_todo`, `pages_set_todo_due`, `pages_move_todo`, `pages_move_todo_to_page`, `todos_delete`.
 - **Meetings**: `meetings_file_follow_ups`.
 - **Contacts and entity pages**: `entities_read`, `contacts_create`, `contacts_update`, `entities_set_property`, `entities_add_identifier`, `entities_remove_identifier`, `contacts_merge`, `contacts_delete`.
@@ -65,22 +65,20 @@ The read tools cover every live page in the signed-in account: Home, daily pages
 
 ## Todos
 
-`todos_list` narrows by `due` (`overdue`, `today`, `tomorrow` or `week`) or by a `from`/`to` day range, and returns up to 200 todos with `limit`. `todos_add` takes a `pageId`, one line of `titleMarkdown` and an optional `due` of `YYYY-MM-DD`, `today` or `tomorrow`. Use the todo tools for todos rather than writing checkboxes with `pages_edit`.
+`todos_list` returns one page's todos with their task IDs and the page's `revision`. `todos_add` takes a `pageId`, one line of `titleMarkdown`, an optional `parentTaskId` and an optional `due` of `YYYY-MM-DD`, `today` or `tomorrow`; it adds only todos the user asked for. Use the todo tools for todos rather than writing checkboxes with `pages_edit`.
 
-`todos_suggest` files work the user didn't ask for at the top of Home, the way Char files a meeting's follow-ups: one collapsible per group, headed by its one-line `titleMarkdown`, with its `sourceLabel` and optional `sourceUrl`, and 1–10 todos inside that the user accepts or dismisses one by one. It takes 1–20 groups. It is the only way to suggest a todo: `todos_add` adds only todos the user asked for. Suggest only what is both urgent and important, most important first, and never write suggested todos into a page. A source suggested before takes only the todos it doesn't hold yet. The `suggest` Skill (`skills_read` with `name` `suggest`, through `tools_read`) holds the rest: what is worth suggesting, how to group by request and which source to show.
+`todos_suggest` takes the same and adds the todo as a suggestion the user accepts or dismisses in Char. It is the only way to suggest a todo: use it for work the user didn't ask for, and suggest only what is both urgent and important. `meetings_file_follow_ups` files a finished meeting's follow-ups on Home: the user's own as todos, the ones you inferred as suggestions.
 
 ## Writing
 
-`pages_read` returns the block IDs and `sourceRevision` that `pages_edit` needs. `pages_edit` takes 1–16 operations applied in one step:
+`pages_read` returns the block IDs and the page `revision` that `pages_edit` needs. `pages_edit` takes 1–64 `operations` applied in one step:
 
-- `append` with `markdown` and an optional `placement` of `start` or `end`. It needs no revision.
+- `append` with `markdown` and a `placement` of `start` or `end`.
 - `replace` or `insert-after` with a `blockId` and `markdown`.
 - `delete` with a `blockId`.
-- `move`, `set-collapsed` and `remove-card` go in a call of their own.
+- `move` with a `blockId` and the `afterBlockId` it goes after (`null` for the top), and `set-collapsed` with a `blockId` and `collapsed`.
 
-Pass `sourceRevision` for `replace`, `insert-after` and `delete`; the edit is refused if the page changed since, from any device: read it again and retry. Edits apply directly to the page in place and are recorded in page version history so the user can review or restore earlier versions. A block edit can't add a page chip; `pages_create` turns each bare `char://page/<pageId>` in its Markdown into one. `pages_delete` refuses a meeting's page, which the user deletes in Char.
-
-A tool that adds something (`pages_create`, `todos_add`, `todos_suggest`, `meetings_file_follow_ups`, `contacts_create`, `history_remember`, `schedules_create`, `schedules_run_now`) requires a `requestId`. Every other write takes one too. A retry with the same `requestId` from the same app has one effect. Writes sync to every device.
+Every change to an existing page names the page's revision as `expectedSeq`, a number, and is refused if the page changed since, from any device: read it again and retry. Its answer carries the page's new `seq` for the next change, so a retry of a change that already landed is refused rather than made twice. `pages_create` names no revision: before retrying it, check with `pages_search` that the page isn't there. Changes apply directly to the page in place and are recorded in page version history as the app's, so the user can review or restore earlier versions. `pages_delete` deletes only ordinary and daily pages; Home, contact and meeting pages stay. Writes sync to every device.
 
 A Schedule an agent creates is a proposal the user turns on in Char. `history_remember` adds what the user asked you to remember; it can't correct what History holds.
 
