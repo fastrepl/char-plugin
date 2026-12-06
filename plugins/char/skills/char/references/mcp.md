@@ -69,6 +69,10 @@ The read tools cover every live page in the signed-in account: Home, daily pages
 
 `todos_suggest` takes the same and adds the todo as a suggestion the user accepts or dismisses in Char. It is the only way to suggest a todo: use it for work the user didn't ask for, and suggest only what is both urgent and important. `meetings_file_follow_ups` files a finished meeting's follow-ups on Home: the user's own as todos, the ones you inferred as suggestions.
 
+## Contacts
+
+`contacts_create` adds a person or organization contact. `contacts_update` and `contacts_delete` name the contact's `expectedRevision` from `contacts_get` and are refused if it changed since. An email, domain, phone or handle that another entity page already has is refused rather than merging the two: when they are the same person or organization, merge them with `contacts_merge`, which needs `char:delete`. Deleting a contact stops Char matching its email and name to it; what History remembers stays.
+
 ## Writing
 
 `pages_read` returns the block IDs and the page `revision` that `pages_edit` needs. `pages_edit` takes 1–64 `operations` applied in one step:

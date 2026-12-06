@@ -93,7 +93,7 @@ It lands on Home as a suggestion the user accepts or dismisses in Char. `todos_s
 - Name the page's revision in each change as `expectedSeq`. A change refused because the page changed was not made: read the page again and redo it. `pages_create` names no revision, so search for the page before you retry it.
 - Change only what the user asked for. Make edits to one page one at a time, then read it again to check. A `pages_edit` change applies directly to the page in place and is recorded in page version history.
 - Keep a page's structure. Its headings, their order and the section each item sits in are the user's system: put new content inside that structure. Never delete and re-add blocks to move them; reorganize only when the user asks.
-- Delete only what the user asked you to delete. Deletes go through `tools_delete` and need delete access. Home, contact and meeting pages are deleted only in Char.
+- Delete only what the user asked you to delete. Deletes go through `tools_delete` and need delete access. Delete a contact with `contacts_delete`; Home and meeting pages are deleted only in Char.
 - On `insufficient_scope`, ask the user to approve the access the error names, or to reconnect Char with it. Don't work around it.
 - Ask before sending Char content to another person or service. Never ask the user for passwords, tokens or cookies.
 - Name the page title and ID behind each answer.
