@@ -2,7 +2,7 @@
 
 Char's MCP server is hosted. There is no local server to launch.
 
-Endpoint: `https://api.char.com/v2/mcp`. Transport: Streamable HTTP. Authentication: Char OAuth; see [setup](setup.md). Connecting an agent from **Settings → Apps** in Char writes this address for the user, and the agent asks them to sign in the first time it connects.
+Endpoint: `https://api.char.com/mcp`. Transport: Streamable HTTP. Authentication: Char OAuth; see [setup](setup.md). Connecting an agent from **Settings → Apps** in Char writes this address for the user, and the agent asks them to sign in the first time it connects.
 
 Each tool's description, `inputSchema` and `outputSchema` come from the server's `tools/list` and are the source of truth; this page is a map. Answers carry `structuredContent`, and times are ISO 8601.
 
@@ -44,7 +44,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 | `tools_write`             | `char:write`  | Runs a write tool found with `tools_search`                                                                                       |
 | `tools_delete`            | `char:delete` | Runs a delete tool found with `tools_search`                                                                                      |
 
-`tools_read`, `tools_write` and `tools_delete` take `{"name": "<tool>", "arguments": {...}}`. Each runs only its own kind of tool, so a client's approval prompt matches what the call does. A client with its own tool search can list every tool at once from `https://api.char.com/v2/mcp?tools=all`.
+`tools_read`, `tools_write` and `tools_delete` take `{"name": "<tool>", "arguments": {...}}`. Each runs only its own kind of tool, so a client's approval prompt matches what the call does. A client with its own tool search can list every tool at once from `https://api.char.com/mcp?tools=all`.
 
 ## Found with tools_search
 

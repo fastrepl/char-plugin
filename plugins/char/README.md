@@ -2,7 +2,7 @@
 
 <img src="assets/icon.png" width="96" height="96" alt="Char">
 
-Connects an agent to Char's hosted MCP at `https://api.char.com/v2/mcp` and installs the Char skill, which teaches the agent what Home, pages, daily pages, entity pages and todos are and which tool calls do what. Claude Code, Codex and Cursor manifests point to the same server and skill.
+Connects an agent to Char's hosted MCP at `https://api.char.com/mcp` and installs the Char skill, which teaches the agent what Home, pages, daily pages, entity pages and todos are and which tool calls do what. Claude Code, Codex and Cursor manifests point to the same server and skill.
 
 ## Setup
 

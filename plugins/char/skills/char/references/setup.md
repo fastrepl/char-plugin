@@ -4,27 +4,27 @@ Char's MCP server is hosted, so nothing runs on the user's computer. Add the ser
 
 ## 1. Add the MCP server
 
-- **URL:** `https://api.char.com/v2/mcp`
+- **URL:** `https://api.char.com/mcp`
 - **Transport:** Streamable HTTP
 - **Sign-in:** OAuth with PKCE. An unauthenticated request gets HTTP 401 with a `WWW-Authenticate` header naming `https://api.char.com/v2/.well-known/oauth-protected-resource/mcp`. That document names the authorization server, `https://auth.char.com`, which supports dynamic client registration. Clients with MCP OAuth support handle this themselves: the user signs in to Char in a browser and approves access.
 
 In Char, **Settings → Apps** has Claude Code, Cursor, ChatGPT (Codex) and OpenCode. Choosing one writes the configuration below for the user.
 
-| Client                        | Add the server                                                                                                                           | Sign in                                                   |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Claude Code                   | `claude mcp add --transport http --scope user char https://api.char.com/v2/mcp`                                                          | Run `/mcp` in Claude Code, pick `char`, then authenticate |
-| Codex                         | `codex mcp add char --url https://api.char.com/v2/mcp`                                                                                   | `codex mcp login char`                                    |
-| Cursor                        | Add `"char": { "type": "http", "url": "https://api.char.com/v2/mcp" }` to `mcpServers` in `~/.cursor/mcp.json`                           | Sign in from the `char` entry in Cursor's MCP settings    |
-| OpenCode                      | Add `"char": { "type": "remote", "url": "https://api.char.com/v2/mcp", "enabled": true }` to `mcp` in `~/.config/opencode/opencode.json` | `opencode mcp auth char`                                  |
-| Claude (web and desktop apps) | Settings → Connectors → Add custom connector, with the URL above                                                                         | Connect, then sign in to Char                             |
-| ChatGPT                       | Add a custom MCP connector (developer mode) with the URL above and OAuth                                                                 | Connect, then sign in to Char                             |
+| Client                        | Add the server                                                                                                                        | Sign in                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Claude Code                   | `claude mcp add --transport http --scope user char https://api.char.com/mcp`                                                          | Run `/mcp` in Claude Code, pick `char`, then authenticate |
+| Codex                         | `codex mcp add char --url https://api.char.com/mcp`                                                                                   | `codex mcp login char`                                    |
+| Cursor                        | Add `"char": { "type": "http", "url": "https://api.char.com/mcp" }` to `mcpServers` in `~/.cursor/mcp.json`                           | Sign in from the `char` entry in Cursor's MCP settings    |
+| OpenCode                      | Add `"char": { "type": "remote", "url": "https://api.char.com/mcp", "enabled": true }` to `mcp` in `~/.config/opencode/opencode.json` | `opencode mcp auth char`                                  |
+| Claude (web and desktop apps) | Settings → Connectors → Add custom connector, with the URL above                                                                      | Connect, then sign in to Char                             |
+| ChatGPT                       | Add a custom MCP connector (developer mode) with the URL above and OAuth                                                              | Connect, then sign in to Char                             |
 
 Any other client that speaks Streamable HTTP with MCP OAuth:
 
 ```json
 {
   "mcpServers": {
-    "char": { "type": "http", "url": "https://api.char.com/v2/mcp" }
+    "char": { "type": "http", "url": "https://api.char.com/mcp" }
   }
 }
 ```

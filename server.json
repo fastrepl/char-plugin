@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://api.char.com/v2/mcp"
+      "url": "https://api.char.com/mcp"
     }
   ]
 }

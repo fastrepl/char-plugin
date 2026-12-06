@@ -14,7 +14,7 @@
   "mcpServers": {
     "char": {
       "type": "http",
-      "url": "https://api.char.com/v2/mcp"
+      "url": "https://api.char.com/mcp"
     }
   },
   "logo": "https://raw.githubusercontent.com/fastrepl/char-plugin/v0.1.1/plugins/char/assets/icon.png"
