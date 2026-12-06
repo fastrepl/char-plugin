@@ -82,8 +82,8 @@ It lands on Home as a suggestion the user accepts or dismisses in Char. `todos_s
 
 **Find what the user said about something**
 
-1. `tools_read {"name": "history_search", "arguments": {"query": "pricing"}}` searches History, pages and chats. It matches the whole query as one exact phrase, never by meaning: search a name or one distinctive word, then the other words the user may have used.
-2. `history_read_day {"from": "2026-11-10", "to": "2026-11-12"}` reads those days in full.
+1. `tools_read {"name": "history_search", "arguments": {"query": "pricing"}}` searches History, contacts, projects, meetings and chats; `pages_search` searches pages. It matches any of the words and the start of words, never by meaning: search a name or a distinctive word, then the other words the user may have used.
+2. `history_read_day {"from": "2026-11-10", "to": "2026-11-12"}` reads those days in full, at most 14 at a time.
 3. Cite what you found by its page ID or `atom-<id>`.
 
 ## Rules

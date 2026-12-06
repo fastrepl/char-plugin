@@ -38,7 +38,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 | `meetings_get_transcript` | `char:read`   | A meeting's transcript, one `[m:ss] Speaker: text` line per segment                                                         |
 | `contacts_search`         | `char:read`   | People, organizations, projects or meetings by name                                                                         |
 | `contacts_get`            | `char:read`   | One person or organization contact                                                                                          |
-| `history_read_day`        | `char:read`   | History day by day, with each part of the day's summary and its atoms                                                       |
+| `history_read_day`        | `char:read`   | History day by day, at most 14 days, with each day's summaries and entries at the user's local times                        |
 | `tools_search`            | `char:read`   | Finds the other tools by words; each result has its kind, scope and `inputSchema`                                           |
 | `tools_read`              | `char:read`   | Runs a read tool found with `tools_search`                                                                                  |
 | `tools_write`             | `char:write`  | Runs a write tool found with `tools_search`                                                                                 |
@@ -53,7 +53,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 - **Meetings**: `meetings_file_follow_ups`.
 - **Contacts and entity pages**: `entities_read`, `contacts_create`, `contacts_update`, `entities_set_property`, `entities_add_identifier`, `entities_remove_identifier`, `contacts_merge`, `contacts_delete`.
 - **Chats**: `chats_list`, `chats_rename`, `chats_set_read_state`, `chats_archive`, `chats_restore`.
-- **History**: `history_search`, `history_read_atom`, `memory_inspect_source`, `history_read_preferences`, `history_remember`.
+- **History**: `history_search`, `history_read_atom`, `memory_inspect_source`.
 - **Schedules**: `schedules_list`, `schedules_get`, `schedules_history`, `reminders_list_upcoming`, `schedules_create`, `schedules_update`, `schedules_pause`, `schedules_resume`, `schedules_run_now`, `schedules_archive`.
 - **Skills**: `skills_list`, `skills_read`, `skills_save`, `skills_set_enabled`.
 
@@ -61,7 +61,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 The read tools cover every live page in the signed-in account: Home, daily pages, the user's pages, and entity pages for people, organizations, projects and meetings. Attachments and recordings are not exposed. Every tool that takes a page ID also takes a page link (`https://char.com/p/<pageId>`). Home is `pageId` `home`, and a daily page is `daily-YYYY-MM-DD` in the user's time zone.
 
-`pages_search` matches the whole query as one exact phrase in titles and text, and returns up to 25 pages. So does `history_search`, across History, pages and chats: neither finds anything by meaning, so search a name or one distinctive word, then the other words the user may have used. A meeting's transcript isn't in its page; read it with `meetings_get_transcript`, which returns 300 segments by default and at most 1,000; pass `nextOffset` as `offset` to continue.
+`pages_search` matches the whole query as one exact phrase in titles and text, and returns up to 25 pages. `history_search` searches History, contacts, projects, meetings and chats for any of the words and the start of words. Neither finds anything by meaning, so search a name or one distinctive word, then the other words the user may have used. A meeting's transcript isn't in its page; read it with `meetings_get_transcript`, which returns 300 segments by default and at most 1,000; pass `nextOffset` as `offset` to continue.
 
 ## Todos
 
@@ -84,7 +84,7 @@ The read tools cover every live page in the signed-in account: Home, daily pages
 
 Every change to an existing page names the page's revision as `expectedSeq`, a number, and is refused if the page changed since, from any device: read it again and retry. Its answer carries the page's new `seq` for the next change, so a retry of a change that already landed is refused rather than made twice. `pages_create` names no revision: before retrying it, check with `pages_search` that the page isn't there. Changes apply directly to the page in place and are recorded in page version history as the app's, so the user can review or restore earlier versions. `pages_delete` deletes only ordinary and daily pages; Home, contact and meeting pages stay. Writes sync to every device.
 
-A Schedule an agent creates is a proposal the user turns on in Char. `history_remember` adds what the user asked you to remember; it can't correct what History holds.
+A Schedule an agent creates is a proposal the user turns on in Char.
 
 ## Errors
 
