@@ -8,7 +8,7 @@ Char's MCP server is hosted, so nothing runs on the user's computer. Add the ser
 - **Transport:** Streamable HTTP
 - **Sign-in:** OAuth with PKCE. An unauthenticated request gets HTTP 401 with a `WWW-Authenticate` header naming `https://api.char.com/.well-known/oauth-protected-resource/mcp`. That document names the authorization server, `https://auth.char.com`, which supports dynamic client registration. Clients with MCP OAuth support handle this themselves: the user signs in to Char in a browser and approves access. Where the client asks for a name for the connection, name it `Char`.
 
-In Char, **Settings → Apps** has Claude Code, Cursor, ChatGPT (Codex) and OpenCode. Choosing one writes the configuration below for the user.
+That URL is the only address. There is no `/v2/mcp`: `https://api.char.com/v2/mcp` and `https://char.com/api/mcp` belong to a retired server and answer 404. If the user's client already has one of them, remove that server and add Char again with the URL above.
 
 | Client                        | Add the server                                                                                                                        | Sign in                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -17,8 +17,8 @@ In Char, **Settings → Apps** has Claude Code, Cursor, ChatGPT (Codex) and Open
 | Cursor                        | Add `"char": { "type": "http", "url": "https://api.char.com/mcp" }` to `mcpServers` in `~/.cursor/mcp.json`                           | Sign in from the `char` entry in Cursor's MCP settings    |
 | OpenCode                      | Add `"char": { "type": "remote", "url": "https://api.char.com/mcp", "enabled": true }` to `mcp` in `~/.config/opencode/opencode.json` | `opencode mcp auth char`                                  |
 | Claude (web and desktop apps) | Settings → Connectors → Add custom connector, named `Char`, with the URL above                                                        | Connect, then sign in to Char                             |
-| ChatGPT                       | Add a custom MCP connector (developer mode), named `Char`, with the URL above and OAuth                                               | Connect, then sign in to Char                             |
-| Grok Bot                      | Connect apps → Add a custom connector, named `Char`, type Remote HTTPS, with the URL above as its server URL                          | Connect, then sign in to Char                             |
+| ChatGPT                       | Plugins → + → Add custom MCP server, named `Char`, with the URL above and OAuth; the user's plan and workspace decide whether it can  | Connect, then sign in to Char                             |
+| Grok Bot                      | Connect apps → Add a custom connector, named `Char`, type Remote HTTPS, with the URL above as its server URL                          | Authenticate, then sign in to Char                        |
 
 Any other client that speaks Streamable HTTP with MCP OAuth:
 
@@ -49,7 +49,8 @@ Check the tool list too: the tools your client loaded from Char, which is the se
 
 If a call fails:
 
-- **401 "Sign in to Char."**: the sign-in expired or never finished. Sign in again from the client.
+- **404 on connect**: the client has an old address. Set it to exactly `https://api.char.com/mcp`.
+- **401 "Sign in to Char."**: the sign-in expired or never finished, or the user signed in with an account that doesn't use Char. Sign in again from the client, with the account the user signs in to the Char app with.
 - **403 `insufficient_scope`**: approve, or reconnect with, the scope the error names.
 - **"Char is temporarily unavailable."**: retry later.
 
@@ -88,5 +89,7 @@ Char shows the same files under **Settings → Skills → Use Char in other agen
 ## On the user's Mac
 
 With Char signed in on a Mac, the `char` CLI reads and edits the same pages and can read History. The user installs it from **Settings → Apps → Char CLI**. See the [CLI reference](cli.md).
+
+**Settings → Apps** in Char also connects Claude Code, Cursor, Codex (listed as ChatGPT) and OpenCode on that Mac: it adds a local server named `char` that runs `char mcp`, the CLI's MCP over stdio, with no sign-in. It has its own tools (`search`, `export_page`, `create_page`, `edit_page`, `get_meeting_transcript`, `get_status`), not the hosted server's, and works on that Mac's copy of the user's pages. A client keeps one server per name, so use either it or the hosted server as `char`.
 
 Never ask the user to paste session cookies, OAuth tokens or passwords into a chat.

@@ -1,8 +1,8 @@
 # MCP tools
 
-Char's MCP server is hosted. There is no local server to launch.
+Char's MCP server is hosted, so the agent launches nothing.
 
-Endpoint: `https://api.char.com/mcp`. Transport: Streamable HTTP. Authentication: Char OAuth; see [setup](setup.md). Connecting an agent from **Settings → Apps** in Char writes this address for the user, and the agent asks them to sign in the first time it connects.
+Endpoint: `https://api.char.com/mcp`. Transport: Streamable HTTP. Authentication: Char OAuth; see [setup](setup.md). There is no `/v2/mcp`. The agent asks the user to sign in the first time it connects. **Settings → Apps** in Char sets up the local `char mcp` server instead; see [setup](setup.md#on-the-users-mac).
 
 Each tool's description, `inputSchema` and `outputSchema` come from the server's `tools/list` and are the source of truth; this page is a map. Answers carry `structuredContent`, and times are ISO 8601.
 
