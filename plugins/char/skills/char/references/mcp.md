@@ -65,7 +65,7 @@ The read tools cover every live page in the signed-in account: Home, daily pages
 
 ## Todos
 
-`todos_list` returns one page's todos with their task IDs and the page's `revision`. `todos_add` takes a `pageId`, one line of `titleMarkdown`, an optional `parentTaskId` and an optional `due` of `YYYY-MM-DD`, `today` or `tomorrow`; it adds only todos the user asked for. Use the todo tools for todos rather than writing checkboxes with `pages_edit`.
+`todos_list` returns one page's todos with their task IDs and the page's `revision`. `todos_add` takes a `pageId`, one line of `titleMarkdown`, an optional `parentTaskId` and an optional `due` of `YYYY-MM-DD`, `today` or `tomorrow`; it adds todos the user asked for, and the steps of your own plan on the page for that work. Use the todo tools for todos rather than writing checkboxes with `pages_edit`.
 
 `todos_suggest` takes the same and adds the todo as a suggestion the user accepts or dismisses in Char. It is the only way to suggest a todo: use it for work the user didn't ask for, and suggest only what is both urgent and important. `meetings_file_follow_ups` files a finished meeting's follow-ups on Home: the user's own as todos, the ones you inferred as suggestions.
 
