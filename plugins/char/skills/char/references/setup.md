@@ -8,7 +8,7 @@ Char's MCP server is hosted, so nothing runs on the user's computer. Add the ser
 - **Transport:** Streamable HTTP
 - **Sign-in:** OAuth with PKCE. An unauthenticated request gets HTTP 401 with a `WWW-Authenticate` header naming `https://api.char.com/.well-known/oauth-protected-resource/mcp`. That document names the authorization server, `https://auth.char.com`, which supports dynamic client registration. Clients with MCP OAuth support handle this themselves: the user signs in to Char in a browser and approves access. Where the client asks for a name for the connection, name it `Char`.
 
-That URL is the only address. There is no `/v2/mcp`: `https://api.char.com/v2/mcp` and `https://char.com/api/mcp` belong to a retired server and answer 404. If the user's client already has one of them, remove that server and add Char again with the URL above.
+That URL is the only address. An older address with `/v2` or `/api` in its path belongs to a retired server and answers 404. If the user's client already has one, remove that server and add Char again with the URL above.
 
 | Client                        | Add the server                                                                                                                        | Sign in                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
