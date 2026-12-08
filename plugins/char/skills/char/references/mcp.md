@@ -15,7 +15,7 @@ Each tool's description, `inputSchema` and `outputSchema` come from the server's
 | `char:delete`  | Delete pages, contacts and todos, and merge contacts                                                        |
 | `char:charlie` | Change what Charlie does on its own (Skills, Schedules), and run Schedules, which uses the user's credits   |
 
-A call that needs a scope the token lacks gets HTTP 403 with an `insufficient_scope` challenge naming `char:read` and the scope it needs. A client that supports step-up asks the user to approve it.
+A client asks for `char:read` and `char:write` when it first connects. A call that needs a scope the token lacks gets HTTP 403 with an `insufficient_scope` challenge naming the scopes the token holds, `char:read`, `char:write` and the scope it needs. A client that supports step-up asks the user to approve it.
 
 Skills are pages too. A write that names a Skill's page, through any tool, needs `char:charlie`.
 

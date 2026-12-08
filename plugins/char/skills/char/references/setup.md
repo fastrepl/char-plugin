@@ -6,7 +6,7 @@ Char's MCP server is hosted, so nothing runs on the user's computer. Add the ser
 
 - **URL:** `https://api.char.com/mcp`
 - **Transport:** Streamable HTTP
-- **Sign-in:** OAuth with PKCE. An unauthenticated request gets HTTP 401 with a `WWW-Authenticate` header naming `https://api.char.com/v2/.well-known/oauth-protected-resource/mcp`. That document names the authorization server, `https://auth.char.com`, which supports dynamic client registration. Clients with MCP OAuth support handle this themselves: the user signs in to Char in a browser and approves access.
+- **Sign-in:** OAuth with PKCE. An unauthenticated request gets HTTP 401 with a `WWW-Authenticate` header naming `https://api.char.com/.well-known/oauth-protected-resource/mcp`. That document names the authorization server, `https://auth.char.com`, which supports dynamic client registration. Clients with MCP OAuth support handle this themselves: the user signs in to Char in a browser and approves access. Where the client asks for a name for the connection, name it `Char`.
 
 In Char, **Settings → Apps** has Claude Code, Cursor, ChatGPT (Codex) and OpenCode. Choosing one writes the configuration below for the user.
 
@@ -16,8 +16,9 @@ In Char, **Settings → Apps** has Claude Code, Cursor, ChatGPT (Codex) and Open
 | Codex                         | `codex mcp add char --url https://api.char.com/mcp`                                                                                   | `codex mcp login char`                                    |
 | Cursor                        | Add `"char": { "type": "http", "url": "https://api.char.com/mcp" }` to `mcpServers` in `~/.cursor/mcp.json`                           | Sign in from the `char` entry in Cursor's MCP settings    |
 | OpenCode                      | Add `"char": { "type": "remote", "url": "https://api.char.com/mcp", "enabled": true }` to `mcp` in `~/.config/opencode/opencode.json` | `opencode mcp auth char`                                  |
-| Claude (web and desktop apps) | Settings → Connectors → Add custom connector, with the URL above                                                                      | Connect, then sign in to Char                             |
-| ChatGPT                       | Add a custom MCP connector (developer mode) with the URL above and OAuth                                                              | Connect, then sign in to Char                             |
+| Claude (web and desktop apps) | Settings → Connectors → Add custom connector, named `Char`, with the URL above                                                        | Connect, then sign in to Char                             |
+| ChatGPT                       | Add a custom MCP connector (developer mode), named `Char`, with the URL above and OAuth                                               | Connect, then sign in to Char                             |
+| Grok Bot                      | Connect apps → Add a custom connector, named `Char`, type Remote HTTPS, with the URL above as its server URL                          | Connect, then sign in to Char                             |
 
 Any other client that speaks Streamable HTTP with MCP OAuth:
 
@@ -38,7 +39,7 @@ Any other client that speaks Streamable HTTP with MCP OAuth:
 | `char:delete`  | Delete pages, contacts and todos, and merge contacts                                                      |
 | `char:charlie` | Change what Charlie does on its own (Skills, Schedules), and run Schedules, which uses the user's credits |
 
-Clients ask for read access when they first connect. When a call needs more, it gets HTTP 403 with `error="insufficient_scope"` and a `scope` naming what is missing. A client that supports step-up then asks the user to approve it; with any other client, remove the connection and add it again.
+Clients ask for `char:read` and `char:write` when they first connect, so the user approves reading and editing in one sign-in. When a call needs more, it gets HTTP 403 with `error="insufficient_scope"` and a `scope` naming what the client holds plus what is missing. A client that supports step-up then asks the user to approve it; with any other client, remove the connection and add it again.
 
 ## 3. Check the connection
 
