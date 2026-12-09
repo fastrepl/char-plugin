@@ -25,7 +25,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 | ------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `agenda_get`              | `char:read`   | The user's local date and time, and today's and tomorrow's events                                                           |
 | `calendar_list_events`    | `char:read`   | Events from the user's connected calendars                                                                                  |
-| `pages_search`            | `char:read`   | Pages whose title or text contains the query, with a snippet                                                                |
+| `pages_search`            | `char:read`   | Pages with any of the words in their title or text, best match first, with a snippet                                        |
 | `pages_read`              | `char:read`   | A page's Markdown with a block ID marker before each top-level block, its todos and `revision`; `nextOffset` for long pages |
 | `pages_create`            | `char:write`  | A new page from a title and Markdown                                                                                        |
 | `pages_edit`              | `char:write`  | Append, replace, insert after, delete, move or collapse top-level blocks, 1–64 per call                                     |
@@ -39,12 +39,13 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 | `contacts_search`         | `char:read`   | People, organizations, projects or meetings by name                                                                         |
 | `contacts_get`            | `char:read`   | One person or organization contact                                                                                          |
 | `history_read_day`        | `char:read`   | History day by day, at most 14 days, with each day's summaries and entries at the user's local times                        |
+| `history_search`          | `char:read`   | History, contacts, projects, meetings and preferences by keyword: what the user decided, said or prefers                    |
 | `tools_search`            | `char:read`   | Finds the other tools by words; each result has its kind, scope and `inputSchema`                                           |
 | `tools_read`              | `char:read`   | Runs a read tool found with `tools_search`                                                                                  |
 | `tools_write`             | `char:write`  | Runs a write tool found with `tools_search`                                                                                 |
 | `tools_delete`            | `char:delete` | Runs a delete tool found with `tools_search`                                                                                |
 
-`tools_read`, `tools_write` and `tools_delete` take `{"name": "<tool>", "arguments": {...}}`. Each runs only its own kind of tool, so a client's approval prompt matches what the call does. A client with its own tool search can list every tool at once from `https://api.char.com/mcp?tools=all`.
+`tools_read`, `tools_write` and `tools_delete` take `{"name": "<tool>", "arguments": {...}}`. A read tool runs through any of them; a write tool runs only through `tools_write` and a delete tool only through `tools_delete`, so a client's approval prompt never understates what the call does. A client with its own tool search can list every tool at once from `https://api.char.com/mcp?tools=all`.
 
 ## Found with tools_search
 
@@ -53,7 +54,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 - **Meetings**: `meetings_file_follow_ups`.
 - **Contacts and entity pages**: `entities_read`, `contacts_create`, `contacts_update`, `entities_set_property`, `entities_add_identifier`, `entities_remove_identifier`, `contacts_merge`, `contacts_delete`.
 - **Chats**: `chats_list`, `chats_rename`, `chats_set_read_state`, `chats_archive`, `chats_restore`.
-- **History**: `history_search`, `history_read_atom`, `memory_inspect_source`.
+- **History**: `history_read_atom`, `memory_inspect_source`.
 - **Schedules**: `schedules_list`, `schedules_get`, `schedules_history`, `reminders_list_upcoming`, `schedules_create`, `schedules_update`, `schedules_pause`, `schedules_resume`, `schedules_run_now`, `schedules_cancel`.
 - **Skills**: `skills_list`, `skills_read`, `skills_save`, `skills_set_enabled`.
 
@@ -61,7 +62,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 The read tools cover every live page in the signed-in account: Home, daily pages, the user's pages, and entity pages for people, organizations, projects and meetings. Attachments and recordings are not exposed. Every tool that takes a page ID also takes a page link (`https://char.com/p/<pageId>`). Home is `pageId` `home`, and a daily page is `daily-YYYY-MM-DD` in the user's time zone.
 
-`pages_search` matches the whole query as one exact phrase in titles and text, and returns up to 25 pages. `history_search` searches History, contacts, projects, meetings and chats for any of the words and the start of words. Neither finds anything by meaning, so search a name or one distinctive word, then the other words the user may have used. A meeting's transcript isn't in its page; read it with `meetings_get_transcript`, which returns 300 segments by default and at most 1,000; pass `nextOffset` as `offset` to continue.
+`pages_search` finds pages with any of the words, or the start of a word, in titles and text, best matches first, and returns up to 25 pages. `history_search` searches History, contacts, projects, meetings and chats the same way. Neither finds anything by meaning, so search a name or a distinctive word, then the other words the user may have used. A meeting's transcript isn't in its page; read it with `meetings_get_transcript`, which returns 300 segments by default and at most 1,000; pass `nextOffset` as `offset` to continue.
 
 ## Todos
 

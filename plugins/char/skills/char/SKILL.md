@@ -13,7 +13,7 @@ If no Char tools are connected, follow [setup](references/setup.md) first. Then 
 
 ## Tools
 
-Char lists its everyday tools by default: the everyday reads and writes below, plus `tools_search`, `tools_read`, `tools_write` and `tools_delete`. Every other Char tool (Page versions, chats, History search, Schedules, Skills, contacts beyond lookup, deletes) is one search away: find it with `tools_search {"query": "versions"}`, then run a read with `tools_read`, a write with `tools_write` and a delete with `tools_delete`, as `{"name": "<tool>", "arguments": {...}}`. Each search result has the tool's `inputSchema`; read it before the call.
+Char lists its everyday tools by default: the everyday reads and writes below, plus `tools_search`, `tools_read`, `tools_write` and `tools_delete`. Every other Char tool (Page versions, chats, more of History, Schedules, Skills, contacts beyond lookup, deletes) is one search away: find it with `tools_search {"query": "versions"}`, then run a read with `tools_read`, a write with `tools_write` and a delete with `tools_delete`, as `{"name": "<tool>", "arguments": {...}}`. Each search result has the tool's `inputSchema`; read it before the call.
 
 ## What is in Char
 
@@ -23,7 +23,7 @@ Char lists its everyday tools by default: the everyday reads and writes below, p
 - **Entity pages**: Char keeps a page for each person, organization, project and meeting it learns about. A person or organization is a contact. A meeting's transcript isn't in its page: `meetings_get_transcript` reads it.
 - **Todos**: checkbox blocks on any page. `todos_list` lists a page's todos.
 - **Chats**: the user's conversations with Charlie. `chats_list`, through `tools_read`, lists them, and `history_search` finds what was said in them. You can't send them messages.
-- **History**: Char's append-only record of what the user did and decided. `history_read_day` reads it day by day.
+- **History**: Char's append-only record of what the user did and decided. `history_read_day` reads it day by day, and `history_search` finds what they decided, said or prefer by keyword.
 - **Charlie**: drafts, files and remembers work inside Char. You can't message Charlie through MCP. Leave work for it, or for the user, as a todo, a suggestion or a page.
 
 ## Recipes
