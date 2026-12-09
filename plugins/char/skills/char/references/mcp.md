@@ -26,6 +26,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 | `agenda_get`              | `char:read`   | The user's local date and time, and today's and tomorrow's events                                                           |
 | `calendar_list_events`    | `char:read`   | Events from the user's connected calendars                                                                                  |
 | `pages_search`            | `char:read`   | Pages with any of the words in their title or text, best match first, with a snippet                                        |
+| `pages_list`              | `char:read`   | Pages, most recently edited first, with when each changed                                                                   |
 | `pages_read`              | `char:read`   | A page's Markdown with a block ID marker before each top-level block, its todos and `revision`; `nextOffset` for long pages |
 | `pages_create`            | `char:write`  | A new page from a title and Markdown                                                                                        |
 | `pages_edit`              | `char:write`  | Append, replace, insert after, delete, move or collapse top-level blocks, 1–64 per call                                     |
@@ -49,7 +50,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 ## Found with tools_search
 
-- **Pages**: `pages_list`, `pages_check_revision`, `pages_links`, `pages_list_versions`, `pages_read_version`, `pages_restore_version`, `pages_ensure_daily`, `pages_rename_note`, `pages_set_appearance`, `pages_move_blocks`, `pages_delete`.
+- **Pages**: `pages_check_revision`, `pages_links`, `pages_list_versions`, `pages_read_version`, `pages_restore_version`, `pages_ensure_daily`, `pages_rename_note`, `pages_set_appearance`, `pages_move_blocks`, `pages_delete`.
 - **Todos**: `pages_complete_todo_with_result`, `pages_rename_todo`, `pages_set_todo_due`, `pages_move_todo`, `pages_move_todo_to_page`, `todos_delete`.
 - **Meetings**: `meetings_file_follow_ups`.
 - **Contacts and entity pages**: `entities_read`, `contacts_create`, `contacts_update`, `entities_set_property`, `entities_add_identifier`, `entities_remove_identifier`, `contacts_merge`, `contacts_delete`.

@@ -9,7 +9,7 @@ Char is the user's AI notepad. What they write lives in pages, which sync to eve
 
 Work in Char from your first turn, without being asked: keep the steps you take as todos on a page for the work, put what you produce in that page, and answer in chat with a short brief and the page link. The person edits the same page, so it is where the two of you work. See **Do a piece of work** below.
 
-If no Char tools are connected, follow [setup](references/setup.md) first. Then call `tools_read {"name": "pages_list", "arguments": {}}` to confirm the connection; it lists the user's most recently edited pages.
+If no Char tools are connected, follow [setup](references/setup.md) first. Then call `pages_list {}` to confirm the connection; it lists the user's most recently edited pages.
 
 ## Tools
 
@@ -32,14 +32,23 @@ Every tool a recipe calls by name is in Char's default list; the rest go through
 
 IDs in angle brackets come from an earlier tool result. A change to an existing page names the page's revision as `expectedSeq`, a number: the `revision` from `pages_read` or `todos_list`, or the `seq` your last change to that page returned. Times come back in ISO 8601.
 
+**Start a session, or "what should I work on?"**
+
+At the start of a session, and when the user greets you, asks what to work on or asks you to continue:
+
+1. `todos_list {"pageId": "home"}` returns Home's todos with their due days.
+2. `pages_list {}` lists the most recently edited pages, including a page you or another agent started for work that isn't finished.
+3. `pages_read` the pages edited since yesterday. One whose own todo list still has open steps is unfinished work, perhaps one you started.
+4. Lead with what is overdue or due today and that work. To continue, pick the page up at its first open step, as in step 5 of **Do a piece of work**.
+
 **Do a piece of work**
 
-For any answer longer than the short brief of step 4, or a task that takes more than one step: a plan, report, spec, comparison, analysis, calculation, research or draft. Only an answer that fits in the brief itself, such as a quick lookup, needs no page: answer it in chat.
+For any answer longer than the short brief of step 4, or a task that takes more than one step: a plan, report, spec, comparison, analysis, calculation, research or draft. Only an answer that fits in the brief itself, such as a quick lookup, needs no page: answer it in chat in two or three sentences, under 60 words: the answer first, then only the fact or caveat that matters most, with no account of what you searched.
 
 1. Search Char for what it already knows, as in the recipes below.
 2. As soon as you start, `pages_create {"title": "Billing migration plan", "markdown": "- [ ] Read the billing notes\n- [ ] Draft the cutover steps\n- [ ] List the risks"}` creates the page for the work, starting with the steps you will take now as todos. Steps you recommend the user take belong in the work, not in this list. It returns the `pageId` and `seq`.
 3. Put the work below the plan with `pages_edit` append, with headings and tables where they help. Check off each step as you finish it: `todos_list {"pageId": "<pageId>"}` gives the `taskId`s, then `pages_set_todo_status {"pageId": "<pageId>", "expectedSeq": <seq>, "taskId": "<taskId>", "status": "done"}`. Add a step you discover with `todos_add`.
-4. Reply in chat with a short brief: the answer in one line, at most three bullets, then the link `https://char.com/p/<pageId>`. Don't repeat the page in chat.
+4. Reply in chat with a short brief, under 100 words: the answer in one line, at most three bullets, then the link `https://char.com/p/<pageId>`. Don't repeat the page in chat.
 5. When the work comes up again, `pages_read` the page first. The person may have edited it or checked off todos: treat their edits as the latest direction. Change the same page in place with `pages_edit`; don't start a new page for the same work, and don't rewrite or remove what they wrote.
 
 Keep your todo list on the work's page, not on Home.
