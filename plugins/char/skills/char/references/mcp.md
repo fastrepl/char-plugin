@@ -58,7 +58,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 ## Pages
 
-The read tools cover every live page in the signed-in account: Home, daily pages, the user's pages, and entity pages for people, organizations, projects and meetings. Attachments and recordings are not exposed. Every tool that takes a page ID also takes a page link (`https://char.com/p/<pageId>`). Home is `pageId` `home`, and a daily page is `daily-YYYY-MM-DD` in the user's time zone.
+The read tools cover every live page in the signed-in account: Home, daily pages, the user's pages, and entity pages for people, organizations, projects and meetings. Attachments and recordings are not exposed. Every tool that takes a page ID also takes a page link (`https://char.com/p/<pageId>`). Home is `pageId` `home`, the user's own page is `me`, and a daily page is `daily-YYYY-MM-DD` in the user's time zone.
 
 `pages_search` finds pages with any of the words, or the start of a word, in titles and text, best matches first, and returns up to 25 pages. `history_search` searches History, contacts, projects, meetings and chats the same way. Neither finds anything by meaning, so search a name or a distinctive word, then the other words the user may have used. A meeting's transcript isn't in its page; read it with `meetings_get_transcript`, which returns 300 segments by default and at most 1,000; pass `nextOffset` as `offset` to continue.
 

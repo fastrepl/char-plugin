@@ -18,6 +18,7 @@ Char lists its everyday tools by default: the everyday reads and writes below, p
 ## What is in Char
 
 - **Home**: the user's main page, `pageId` `home`. Work you suggest goes there.
+- **Their own page**: the entity page about the user, `pageId` `me`. What they ask you to remember goes there.
 - **Pages**: everything the user writes. Each has an ID, a title and Markdown blocks. A page link (`https://char.com/p/<pageId>`) works anywhere a page ID does.
 - **Daily pages**: one page per day, `pageId` `daily-YYYY-MM-DD` in the user's time zone.
 - **Entity pages**: Char keeps a page for each person, organization, project and meeting it learns about. A person or organization is a contact. A meeting's transcript isn't in its page: `meetings_get_transcript` reads it.
@@ -107,6 +108,14 @@ It lands on Home as a suggestion the user accepts or dismisses in Char. `todos_s
 1. `tools_read {"name": "history_search", "arguments": {"query": "pricing"}}` searches History, contacts, projects, meetings and chats; `pages_search` searches pages. It matches any of the words and the start of words, never by meaning: search a name or a distinctive word, then the other words the user may have used.
 2. `history_read_day {"from": "2026-11-10", "to": "2026-11-12"}` reads those days in full, at most 14 at a time.
 3. Cite what you found by its page ID or `atom-<id>`.
+
+**Remember something for the user**
+
+Keep it in Char, never in your own memory or a local file.
+
+1. `pages_read {"pageId": "me"}` returns the user's own page and its `revision`.
+2. `pages_edit {"pageId": "me", "expectedSeq": <revision>, "operations": [{"operation": "append", "markdown": "Prefers morning meetings.", "placement": "end"}]}` adds it as one line.
+3. Once the edit succeeds, confirm it in one short sentence. Before you answer what they prefer or asked you to remember, `pages_read {"pageId": "me"}` as well as searching with `pages_search` or `history_search`.
 
 ## Rules
 
