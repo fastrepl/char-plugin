@@ -90,6 +90,6 @@ Char shows the same files under **Settings → Skills → Use Char in other agen
 
 With Char signed in on a Mac, the `char` CLI reads and edits the same pages and can read History. The user installs it from **Settings → Apps → Char CLI**. See the [CLI reference](cli.md).
 
-**Settings → Apps** in Char also connects Claude Code, Cursor, Codex (listed as ChatGPT) and OpenCode on that Mac: it adds a local server named `char` that runs `char mcp`, the CLI's MCP over stdio, with no sign-in. It has its own tools (`search`, `export_page`, `create_page`, `edit_page`, `get_meeting_transcript`, `get_status`), not the hosted server's, and works on that Mac's copy of the user's pages. A client keeps one server per name, so use either it or the hosted server as `char`.
+**Settings → Apps** in Char also connects Claude Code, Cursor, Codex (listed as ChatGPT) and OpenCode on that Mac: it adds a local server named `char` that runs `char mcp`, the CLI's MCP over stdio, with no sign-in. It serves the hosted server's everyday tools under the same names and with the same instructions, on that Mac's copy of the user's pages; the [CLI reference](cli.md) lists them. A client keeps one server per name, so use either it or the hosted server as `char`.
 
 Never ask the user to paste session cookies, OAuth tokens or passwords into a chat.

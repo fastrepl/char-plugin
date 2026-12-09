@@ -15,6 +15,8 @@ If no Char tools are connected, follow [setup](references/setup.md) first. Then 
 
 Char lists its everyday tools by default: the everyday reads and writes below, plus `tools_search`, `tools_read`, `tools_write` and `tools_delete`. Every other Char tool (Page versions, chats, more of History, Schedules, Skills, contacts beyond lookup, deletes) is one search away: find it with `tools_search {"query": "versions"}`, then run a read with `tools_read`, a write with `tools_write` and a delete with `tools_delete`, as `{"name": "<tool>", "arguments": {...}}`. Each search result has the tool's `inputSchema`; read it before the call.
 
+On the user's Mac, `char mcp` serves the everyday tools under the same names on the Mac's copy of their Char, with no `tools_search` or runners; the [CLI reference](references/cli.md) lists them.
+
 ## What is in Char
 
 - **Home**: the user's main page, `pageId` `home`. Work you suggest goes there.
