@@ -56,6 +56,14 @@ For any answer longer than the short brief of step 4, or a task that takes more 
 
 Keep your todo list on the work's page, not on Home.
 
+**A model, budget or scenarios the person can tweak**
+
+A page's tables don't recalculate, so build what the person will tweak as a spreadsheet with live formulas, alongside the page:
+
+1. Start as in **Do a piece of work**: find the numbers in Char and create the page for the work.
+2. `pages_attach_spreadsheet {"pageId": "<pageId>", "expectedSeq": <seq>, "fileName": "Runway model.xlsx", "sheets": [{"name": "Model", "rows": [["Cash in bank", 1840000], ["Net monthly burn", 142000], ["Runway (months)", "=B1/B2"]]}]}` writes the .xlsx and adds it at the end of the page. Put each input in its own cell and compute every result with formulas that point at the inputs, so changing one updates the rest. `{"value": 1840000, "format": "$#,##0"}` sets a number format and `"bold": true` bolds a label. The person previews it in Char and opens it in Excel or Numbers.
+3. Write the key results and the assumptions behind them in the page text with `pages_edit`, so the page reads on its own without the file.
+
 **What happened in yesterday's meeting with Dana**
 
 1. `meetings_list {"date": "2026-11-11"}` lists that day's meetings, latest first; the date is yesterday in the user's time zone. Add `"query": "Dana"` to match words in their titles.

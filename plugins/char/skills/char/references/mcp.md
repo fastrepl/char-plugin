@@ -21,28 +21,29 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 ## Listed by default
 
-| Tool                      | Scope         | What it does                                                                                                                |
-| ------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `pages_search`            | `char:read`   | Pages with any of the words in their title or text, best match first, with a snippet                                        |
-| `pages_list`              | `char:read`   | Pages, most recently edited first, with when each changed                                                                   |
-| `pages_read`              | `char:read`   | A page's Markdown with a block ID marker before each top-level block, its todos and `revision`; `nextOffset` for long pages |
-| `pages_create`            | `char:write`  | A new page from a title and Markdown                                                                                        |
-| `pages_edit`              | `char:write`  | Append, replace, insert after, delete, move or collapse top-level blocks, 1–64 per call                                     |
-| `todos_list`              | `char:read`   | A page's todos with their task IDs, and the page's `revision`                                                               |
-| `todos_add`               | `char:write`  | An open todo at the end of a page                                                                                           |
-| `pages_set_todo_status`   | `char:write`  | Marks a todo done or open again                                                                                             |
-| `todos_suggest`           | `char:write`  | Suggests a todo on a page, which the user accepts or dismisses in Char                                                      |
-| `meetings_list`           | `char:read`   | Meetings by title words or date, latest first                                                                               |
-| `meetings_get`            | `char:read`   | What was written in a meeting, its summary, participants and calendar event                                                 |
-| `meetings_get_transcript` | `char:read`   | A meeting's transcript, one `[m:ss] Speaker: text` line per segment                                                         |
-| `contacts_search`         | `char:read`   | People, organizations, projects or meetings by name                                                                         |
-| `contacts_get`            | `char:read`   | One person or organization contact                                                                                          |
-| `history_read_day`        | `char:read`   | History day by day, at most 14 days, with each day's summaries and entries at the user's local times                        |
-| `history_search`          | `char:read`   | History, contacts, projects, meetings and preferences by keyword: what the user decided, said or prefers                    |
-| `tools_search`            | `char:read`   | Finds the other tools by words; each result has its kind, scope and `inputSchema`                                           |
-| `tools_read`              | `char:read`   | Runs a read tool found with `tools_search`                                                                                  |
-| `tools_write`             | `char:write`  | Runs a write tool found with `tools_search`                                                                                 |
-| `tools_delete`            | `char:delete` | Runs a delete tool found with `tools_search`                                                                                |
+| Tool                       | Scope         | What it does                                                                                                                |
+| -------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `pages_search`             | `char:read`   | Pages with any of the words in their title or text, best match first, with a snippet                                        |
+| `pages_list`               | `char:read`   | Pages, most recently edited first, with when each changed                                                                   |
+| `pages_read`               | `char:read`   | A page's Markdown with a block ID marker before each top-level block, its todos and `revision`; `nextOffset` for long pages |
+| `pages_create`             | `char:write`  | A new page from a title and Markdown                                                                                        |
+| `pages_edit`               | `char:write`  | Append, replace, insert after, delete, move or collapse top-level blocks, 1–64 per call                                     |
+| `pages_attach_spreadsheet` | `char:write`  | Writes an .xlsx with live formulas, or a one-sheet .csv, from your rows and attaches it at the end of a page                |
+| `todos_list`               | `char:read`   | A page's todos with their task IDs, and the page's `revision`                                                               |
+| `todos_add`                | `char:write`  | An open todo at the end of a page                                                                                           |
+| `pages_set_todo_status`    | `char:write`  | Marks a todo done or open again                                                                                             |
+| `todos_suggest`            | `char:write`  | Suggests a todo on a page, which the user accepts or dismisses in Char                                                      |
+| `meetings_list`            | `char:read`   | Meetings by title words or date, latest first                                                                               |
+| `meetings_get`             | `char:read`   | What was written in a meeting, its summary, participants and calendar event                                                 |
+| `meetings_get_transcript`  | `char:read`   | A meeting's transcript, one `[m:ss] Speaker: text` line per segment                                                         |
+| `contacts_search`          | `char:read`   | People, organizations, projects or meetings by name                                                                         |
+| `contacts_get`             | `char:read`   | One person or organization contact                                                                                          |
+| `history_read_day`         | `char:read`   | History day by day, at most 14 days, with each day's summaries and entries at the user's local times                        |
+| `history_search`           | `char:read`   | History, contacts, projects, meetings and preferences by keyword: what the user decided, said or prefers                    |
+| `tools_search`             | `char:read`   | Finds the other tools by words; each result has its kind, scope and `inputSchema`                                           |
+| `tools_read`               | `char:read`   | Runs a read tool found with `tools_search`                                                                                  |
+| `tools_write`              | `char:write`  | Runs a write tool found with `tools_search`                                                                                 |
+| `tools_delete`             | `char:delete` | Runs a delete tool found with `tools_search`                                                                                |
 
 `tools_read`, `tools_write` and `tools_delete` take `{"name": "<tool>", "arguments": {...}}`. A read tool runs through any of them; a write tool runs only through `tools_write` and a delete tool only through `tools_delete`, so a client's approval prompt never understates what the call does. A client with its own tool search can list every tool at once from `https://api.char.com/mcp?tools=all`.
 
@@ -58,7 +59,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 ## Pages
 
-The read tools cover every live page in the signed-in account: Home, daily pages, the user's pages, and entity pages for people, organizations, projects and meetings. Attachments and recordings are not exposed. Every tool that takes a page ID also takes a page link (`https://char.com/p/<pageId>`). Home is `pageId` `home`, the user's own page is `me`, and a daily page is `daily-YYYY-MM-DD` in the user's time zone.
+The read tools cover every live page in the signed-in account: Home, daily pages, the user's pages, and entity pages for people, organizations, projects and meetings. Reading attachments and recordings isn't exposed; `pages_attach_spreadsheet` attaches a spreadsheet you build. Every tool that takes a page ID also takes a page link (`https://char.com/p/<pageId>`). Home is `pageId` `home`, the user's own page is `me`, and a daily page is `daily-YYYY-MM-DD` in the user's time zone.
 
 `pages_search` finds pages with any of the words, or the start of a word, in titles and text, best matches first, and returns up to 25 pages. `history_search` searches History, contacts, projects, meetings and chats the same way. Neither finds anything by meaning, so search a name or a distinctive word, then the other words the user may have used. A meeting's transcript isn't in its page; read it with `meetings_get_transcript`, which returns 300 segments by default and at most 1,000; pass `nextOffset` as `offset` to continue.
 
@@ -82,6 +83,8 @@ The read tools cover every live page in the signed-in account: Home, daily pages
 - `move` with a `blockId` and the `afterBlockId` it goes after (`null` for the top), and `set-collapsed` with a `blockId` and `collapsed`.
 
 Every change to an existing page names the page's revision as `expectedSeq`, a number, and is refused if the page changed since, from any device: read it again and retry. Its answer carries the page's new `seq` for the next change, so a retry of a change that already landed is refused rather than made twice. `pages_create` names no revision: before retrying it, check with `pages_search` that the page isn't there. Changes apply directly to the page in place and are recorded in page version history as the app's, so the user can review or restore earlier versions. `pages_delete` deletes only ordinary and daily pages; Home, contact and meeting pages stay. Writes sync to every device.
+
+`pages_attach_spreadsheet` takes a `pageId`, its `expectedSeq`, a `fileName` ending in `.xlsx` (or `.csv` for one sheet of plain values) and 1–16 `sheets`, each a `name` and up to 5,000 `rows`. A cell is a number, text, `true`, `false` or `null`; text starting with `=` is a live formula, and `{"value": …, "format": "$#,##0", "bold": true}` adds an Excel number format or bold. A spreadsheet holds at most 10,000 cells, and a call carries at most 64 KiB. Char writes the file with each formula's value, keeps it with the page's files and adds it at the end of the page; the user previews it in Char and opens it in Excel or Numbers. The result's `formulaWarning` names any formula Char couldn't compute, which apps that don't recalculate, such as Quick Look, show blank.
 
 A Schedule an agent creates is a proposal the user turns on in Char.
 
