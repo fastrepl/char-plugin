@@ -8,12 +8,12 @@ Each tool's description, `inputSchema` and `outputSchema` come from the server's
 
 ## Access
 
-| Scope          | Allows                                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| `char:read`    | Required. Every read: Pages, meetings and transcripts, todos, contacts, chats, Schedules, Skills, History   |
-| `char:write`   | Create and edit pages, todos, contacts and projects, suggest work, rename and archive chats, add to History |
-| `char:delete`  | Delete pages, contacts and todos, and merge contacts                                                        |
-| `char:charlie` | Change what Charlie does on its own (Skills, Schedules), and run Schedules, which uses the user's credits   |
+| Scope          | Allows                                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| `char:read`    | Required. Every read: Pages, meetings and transcripts, todos, contacts, chats, Schedules, Skills, History |
+| `char:write`   | Create and edit pages, todos, contacts and projects, suggest work, add to History                         |
+| `char:delete`  | Delete pages, contacts and todos, and merge contacts                                                      |
+| `char:charlie` | Change what Charlie does on its own (Skills, Schedules), and run Schedules, which uses the user's credits |
 
 A client asks for `char:read` and `char:write` when it first connects. A call that needs a scope the token lacks gets HTTP 403 with an `insufficient_scope` challenge naming the scopes the token holds, `char:read`, `char:write` and the scope it needs. A client that supports step-up asks the user to approve it.
 
@@ -23,8 +23,6 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 | Tool                      | Scope         | What it does                                                                                                                |
 | ------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `agenda_get`              | `char:read`   | The user's local date and time, and today's and tomorrow's events                                                           |
-| `calendar_list_events`    | `char:read`   | Events from the user's connected calendars                                                                                  |
 | `pages_search`            | `char:read`   | Pages with any of the words in their title or text, best match first, with a snippet                                        |
 | `pages_list`              | `char:read`   | Pages, most recently edited first, with when each changed                                                                   |
 | `pages_read`              | `char:read`   | A page's Markdown with a block ID marker before each top-level block, its todos and `revision`; `nextOffset` for long pages |
@@ -50,11 +48,10 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 
 ## Found with tools_search
 
-- **Pages**: `pages_check_revision`, `pages_links`, `pages_list_versions`, `pages_read_version`, `pages_restore_version`, `pages_ensure_daily`, `pages_rename_note`, `pages_set_appearance`, `pages_move_blocks`, `pages_delete`.
+- **Pages**: `pages_check_revision`, `pages_links`, `pages_list_versions`, `pages_read_version`, `pages_ensure_daily`, `pages_rename_note`, `pages_set_appearance`, `pages_move_blocks`, `pages_delete`.
 - **Todos**: `pages_complete_todo_with_result`, `pages_rename_todo`, `pages_set_todo_due`, `pages_move_todo`, `pages_move_todo_to_page`, `todos_delete`.
 - **Meetings**: `meetings_file_follow_ups`.
 - **Contacts and entity pages**: `entities_read`, `contacts_create`, `contacts_update`, `entities_set_property`, `entities_add_identifier`, `entities_remove_identifier`, `contacts_merge`, `contacts_delete`.
-- **Chats**: `chats_list`, `chats_rename`, `chats_set_read_state`, `chats_archive`, `chats_restore`.
 - **History**: `history_read_atom`, `memory_inspect_source`.
 - **Schedules**: `schedules_list`, `schedules_get`, `schedules_history`, `reminders_list_upcoming`, `schedules_create`, `schedules_update`, `schedules_pause`, `schedules_resume`, `schedules_run_now`, `schedules_cancel`.
 - **Skills**: `skills_list`, `skills_read`, `skills_save`, `skills_set_enabled`.

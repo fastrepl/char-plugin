@@ -22,7 +22,7 @@ Char lists its everyday tools by default: the everyday reads and writes below, p
 - **Daily pages**: one page per day, `pageId` `daily-YYYY-MM-DD` in the user's time zone.
 - **Entity pages**: Char keeps a page for each person, organization, project and meeting it learns about. A person or organization is a contact. A meeting's transcript isn't in its page: `meetings_get_transcript` reads it.
 - **Todos**: checkbox blocks on any page. `todos_list` lists a page's todos.
-- **Chats**: the user's conversations with Charlie. `chats_list`, through `tools_read`, lists them, and `history_search` finds what was said in them. You can't send them messages.
+- **Chats**: the user's conversations with Charlie. `history_search` finds what was said in them. Char's MCP has no tool that lists or changes chats, and you can't send them messages.
 - **History**: Char's append-only record of what the user did and decided. `history_read_day` reads it day by day, and `history_search` finds what they decided, said or prefer by keyword.
 - **Charlie**: drafts, files and remembers work inside Char. You can't message Charlie through MCP. Leave work for it, or for the user, as a todo, a suggestion or a page.
 
@@ -55,11 +55,10 @@ Keep your todo list on the work's page, not on Home.
 
 **What happened in yesterday's meeting with Dana**
 
-1. If you don't know the user's date, `agenda_get {}` answers with it.
-2. `meetings_list {"date": "2026-11-11"}` lists that day's meetings, latest first. Add `"query": "Dana"` to match words in their titles.
-3. `meetings_get {"meetingPageId": "<pageId>"}` on the likely meeting returns what was written in it, its summary and its participants, which confirm it's the one.
-4. `meetings_get_transcript {"meetingId": "<pageId>"}` reads the transcript, one `[m:ss] Speaker: text` line per segment. Pass `nextOffset` as `offset` until it is `null`.
-5. Answer with the meeting page's title and ID.
+1. `meetings_list {"date": "2026-11-11"}` lists that day's meetings, latest first; the date is yesterday in the user's time zone. Add `"query": "Dana"` to match words in their titles.
+2. `meetings_get {"meetingPageId": "<pageId>"}` on the likely meeting returns what was written in it, its summary and its participants, which confirm it's the one.
+3. `meetings_get_transcript {"meetingId": "<pageId>"}` reads the transcript, one `[m:ss] Speaker: text` line per segment. Pass `nextOffset` as `offset` until it is `null`.
+4. Answer with the meeting page's title and ID.
 
 **Add a todo**
 
