@@ -1,2 +1,3 @@
 .DS_Store
 *.zip
+!submissions/openai/*.zip

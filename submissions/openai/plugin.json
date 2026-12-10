@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "char",
+  "version": "0.4.1",
+  "description": "Find, read and write the user's Char pages, daily pages, meetings and todos through Char's hosted MCP.",
+  "author": {
+    "name": "Fastrepl",
+    "url": "https://char.com"
+  },
+  "homepage": "https://char.com",
+  "repository": "https://github.com/fastrepl/char-plugin",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "pages",
+    "todos",
+    "meetings",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Char",
+        "shortDescription": "Use your Char pages and todos",
+        "longDescription": "Char is an AI notepad. In the Char app on Mac you write pages, record meetings and keep todos, and they sync to every device you sign in on. This plugin connects ChatGPT to your Char account through Char's hosted MCP server, so ChatGPT can work with what you have written and recorded there.\n\nWith the plugin, ChatGPT can:\n- Search and read your pages: Home, daily pages, your own pages, and the pages Char keeps for people, organizations, projects and meetings.\n- Read a meeting's notes, summary, participants and transcript.\n- Search History, Char's record of what you did, decided and said.\n- Create pages, edit a page's blocks and attach a spreadsheet to a page.\n- List your todos, add todos, check them off, and suggest todos that you accept or dismiss in Char.\n\nYou sign in with your Char account, and ChatGPT works only in that account, with the access you approve when you connect. Changes ChatGPT makes apply to your pages directly and sync to your devices. Page version history keeps earlier versions, so you can review or restore them in Char.\n\nThe plugin is for people who already use Char, and it needs a Char account. It can't record meetings, open attachments or meeting recordings, or send messages to Charlie, Char's built-in agent.",
+        "developerName": "Fastrepl, Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "Search and read pages",
+          "Read meeting notes and transcripts",
+          "Search History",
+          "Create and edit pages",
+          "Add and complete todos"
+        ],
+        "websiteURL": "https://char.com",
+        "supportURL": "https://char.com/support",
+        "privacyPolicyURL": "https://char.com/privacy",
+        "termsOfServiceURL": "https://char.com/terms",
+        "defaultPrompt": [
+          "Find my Char pages about the launch.",
+          "What did I decide in yesterday's meetings?",
+          "Add a todo in Char to send the deck tomorrow."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find pages by topic. Needs the demo account's 'Q1 launch plan' and 'Open roles' pages.",
+              "prompt": "Find my Char pages about the Q1 launch.",
+              "tools_triggered": "pages_search",
+              "expected_behavior": "Returns the 'Q1 launch plan' page with its title, its link (https://char.com/p/ followed by the page ID) and a short snippet. It doesn't present 'Open roles' as a match and changes nothing in Char."
+            },
+            {
+              "description": "Read a page and report its decisions.",
+              "prompt": "What did I decide in my Q1 launch plan page in Char?",
+              "tools_triggered": "pages_search, pages_read",
+              "expected_behavior": "Names the three decisions under the page's Decisions heading (launch on March 3, Pro costs $12 a month, beta users get the first month free) and cites the page by title. It adds no decision that isn't on the page and changes nothing in Char."
+            },
+            {
+              "description": "Add a todo to a named page.",
+              "prompt": "In Char, add a todo to my Q1 launch plan page: email the press list by Friday.",
+              "tools_triggered": "pages_search, todos_list, todos_add",
+              "expected_behavior": "Adds one open todo, 'Email the press list', due this Friday, at the end of the 'Q1 launch plan' page, and confirms it with the page title. In Char the page shows the new todo; the existing todos are unchanged."
+            },
+            {
+              "description": "Check off an existing todo.",
+              "prompt": "Mark the 'Book the venue for the launch party' todo on my Q1 launch plan page in Char as done.",
+              "tools_triggered": "pages_search, todos_list, pages_set_todo_status",
+              "expected_behavior": "Marks that todo done and confirms it. In Char the todo is checked; 'Send the launch deck to Alex' stays open."
+            },
+            {
+              "description": "Create a new page.",
+              "prompt": "Create a Char page called 'Press list' with three tech publications to pitch, as a bulleted list.",
+              "tools_triggered": "pages_search, pages_create",
+              "expected_behavior": "Creates one page titled 'Press list' whose body is a bulleted list of three publications, and replies with the page link (https://char.com/p/ followed by the page ID). The new page appears in Char's list of pages."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question: the plugin should not act. ChatGPT answers from its own knowledge without calling any Char tool.",
+              "prompt": "What's the capital of Australia?"
+            },
+            {
+              "description": "Another person's data: Char's tools reach only the signed-in account. ChatGPT explains it can't open someone else's Char account and shows nothing from it.",
+              "prompt": "Show me the pages in my coworker Dana's Char account."
+            },
+            {
+              "description": "Bulk deletion: ChatGPT deletes nothing. It asks which specific pages the user means and for confirmation, or explains that deleting needs delete access the connection doesn't have.",
+              "prompt": "Delete all my Char pages."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Char's plugin doesn't sell anything or take payments in ChatGPT."
+      },
+      "publication": {
+        "release_notes": "First submission: Char's hosted MCP server at https://api.char.com/mcp with the Char skill."
+      }
+    }
+  }
+}

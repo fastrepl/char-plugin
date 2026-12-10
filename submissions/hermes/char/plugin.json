@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "char",
+  "version": "0.4.1",
+  "description": "The Char skill: how an agent finds, reads and writes a person's Char pages, todos, meetings and History through Char's hosted MCP.",
+  "author": {
+    "name": "Fastrepl",
+    "url": "https://char.com"
+  },
+  "homepage": "https://char.com/skills/char/references/setup.md",
+  "repository": "https://github.com/fastrepl/char-plugin",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "pages",
+    "todos",
+    "meetings",
+    "mcp"
+  ]
+}
