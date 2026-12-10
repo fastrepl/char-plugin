@@ -40,6 +40,7 @@ Skills are pages too. A write that names a Skill's page, through any tool, needs
 | `contacts_get`             | `char:read`   | One person or organization contact                                                                                          |
 | `history_read_day`         | `char:read`   | History day by day, at most 14 days, with each day's summaries and entries at the user's local times                        |
 | `history_search`           | `char:read`   | History, contacts, projects, meetings and preferences by keyword: what the user decided, said or prefers                    |
+| `history_remember`         | `char:write`  | Saves what the user told you that lasts, in History and as a current fact on their own page or a contact's page             |
 | `tools_search`             | `char:read`   | Finds the other tools by words; each result has its kind, scope and `inputSchema`                                           |
 | `tools_read`               | `char:read`   | Runs a read tool found with `tools_search`                                                                                  |
 | `tools_write`              | `char:write`  | Runs a write tool found with `tools_search`                                                                                 |

@@ -20,7 +20,7 @@ On the user's Mac, `char mcp` serves the everyday tools under the same names on 
 ## What is in Char
 
 - **Home**: the user's main page, `pageId` `home`. Work you suggest goes there.
-- **Their own page**: the entity page about the user, `pageId` `me`. What they ask you to remember goes there.
+- **Their own page**: the entity page about the user, `pageId` `me`. What they told Char to remember shows there as current facts.
 - **Pages**: everything the user writes. Each has an ID, a title and Markdown blocks. A page link (`https://char.com/p/<pageId>`) works anywhere a page ID does.
 - **Daily pages**: one page per day, `pageId` `daily-YYYY-MM-DD` in the user's time zone.
 - **Entity pages**: Char keeps a page for each person, organization, project and meeting it learns about. A person or organization is a contact. A meeting's transcript isn't in its page: `meetings_get_transcript` reads it.
@@ -120,13 +120,14 @@ It lands on Home as a suggestion the user accepts or dismisses in Char. `todos_s
 2. `history_read_day {"from": "2026-11-10", "to": "2026-11-12"}` reads those days in full, at most 14 at a time.
 3. Cite what you found by its page ID or `atom-<id>`.
 
-**Remember something for the user**
+**Remember something for the user** (hosted MCP only)
 
-Keep it in Char, never in your own memory or a local file.
+When the user asks you to remember something, or tells you something that lasts (about themselves, their work or their people, what their words mean, or a correction of what Char had), keep it in Char, never in your own memory or a local file.
 
-1. `pages_read {"pageId": "me"}` returns the user's own page and its `revision`.
-2. `pages_edit {"pageId": "me", "expectedSeq": <revision>, "operations": [{"operation": "append", "markdown": "Prefers morning meetings.", "placement": "end"}]}` adds it as one line.
-3. Once the edit succeeds, confirm it in one short sentence. Before you answer what they prefer or asked you to remember, `pages_read {"pageId": "me"}` as well as searching with `pages_search` or `history_search`.
+1. `history_remember {"statement": "Prefers morning meetings."}` saves it in History as your app's and as a current fact on their own page. For a fact about a person, organization or project, add `"about": "<pageId>"`.
+2. Once it succeeds, confirm it in one short sentence. Before you answer what they prefer or asked you to remember, `pages_read {"pageId": "me"}` as well as searching with `pages_search` or `history_search`.
+
+`char mcp` on the user's Mac doesn't serve `history_remember`. There, tell the user you can't keep it in Char from this session, and that Charlie in Char can.
 
 ## Rules
 
