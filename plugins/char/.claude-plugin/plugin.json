@@ -1,6 +1,6 @@
 {
   "name": "char",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Find, read and write the user's Char Pages, daily pages, meetings and todos through Char's hosted MCP.",
   "author": {
     "name": "Fastrepl",
@@ -9,7 +9,7 @@
   "homepage": "https://char.com/skills/char/references/setup.md",
   "privacyPolicyUrl": "https://char.com/privacy",
   "repository": "https://github.com/fastrepl/char-plugin",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "keywords": ["notes", "pages", "todos", "meetings", "mcp"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

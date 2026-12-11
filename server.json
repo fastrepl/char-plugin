@@ -3,7 +3,7 @@
   "name": "io.github.fastrepl/char",
   "title": "Char",
   "description": "Hosted OAuth MCP for Char, the AI notepad for Mac: read and write Pages, meetings, todos & History.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "websiteUrl": "https://char.com",
   "repository": {
     "url": "https://github.com/fastrepl/char-plugin",

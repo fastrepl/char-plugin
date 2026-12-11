@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "char",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Find, read and write the user's Char pages, daily pages, meetings and todos through Char's hosted MCP.",
   "author": {
     "name": "Fastrepl",
@@ -9,6 +9,6 @@
   },
   "homepage": "https://char.com/skills/char/references/setup.md",
   "repository": "https://github.com/fastrepl/char-plugin",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "keywords": ["notes", "pages", "todos", "meetings", "mcp"]
 }
