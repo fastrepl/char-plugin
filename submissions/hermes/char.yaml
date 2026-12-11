@@ -1,9 +1,9 @@
 # Draft of plugin-catalog/char.yaml for NousResearch/hermes-agent. Not submitted.
-# Pinned to fastrepl/char-plugin main at the merge of #3, after the /mcp URL
-# (#1) and MIT relicense (#2) changes; plugins/char there is plugin 0.4.1.
+# Pinned to fastrepl/char-plugin main at the merge of #6, which rebuilt the package
+# from the setup guide mirrored from fastrepl/char#6444; plugins/char there is plugin 0.4.1.
 name: char
 repo: https://github.com/fastrepl/char-plugin
-sha: 1b31de0103b4899dadc0a6e6241eff76f38f00e3
+sha: 98d2b4db0cf902ce6b249970c0582dea50f0de08
 subdir: submissions/hermes/char
 title: Char
 description: >-

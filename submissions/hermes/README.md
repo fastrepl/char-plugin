@@ -11,7 +11,7 @@ The package has no plugin code, tools or bundled MCP server. Users add Char's ho
 
 ## Pin
 
-`char.yaml` pins fastrepl/char-plugin `1b31de0103b4899dadc0a6e6241eff76f38f00e3`, the `main` commit that merged this directory after the `/mcp` URL and MIT relicense changes. Catalog rules pin an exact 40-character commit, and a SHA bump is a new reviewed PR to hermes-agent. To move the pin, run `python3 -I submissions/build.py --check` at the new `main` commit, then update `sha` and `version` together.
+`char.yaml` pins fastrepl/char-plugin `98d2b4db0cf902ce6b249970c0582dea50f0de08`, the `main` commit that rebuilt this directory from the setup guide mirrored from fastrepl/char#6444, which tells someone new to Char to sign in to the Char app first. Catalog rules pin an exact 40-character commit, and a SHA bump is a new reviewed PR to hermes-agent. To move the pin, run `python3 -I submissions/build.py --check` at the new `main` commit, then update `sha` and `version` together.
 
 ## Validate
 
