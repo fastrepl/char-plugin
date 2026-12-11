@@ -11,7 +11,7 @@ The package has no plugin code, tools or bundled MCP server. Users add Char's ho
 
 ## Pin
 
-`char.yaml`'s `sha` is a placeholder. Catalog rules pin an exact 40-character commit, and a SHA bump is a new reviewed PR. Pin the fastrepl/char-plugin `main` commit that contains this directory after the `/mcp` URL and MIT relicense PRs land. Before pinning, run `python3 -I submissions/build.py --check` so the skill copy matches `plugins/char` at that commit.
+`char.yaml` pins fastrepl/char-plugin `1b31de0103b4899dadc0a6e6241eff76f38f00e3`, the `main` commit that merged this directory after the `/mcp` URL and MIT relicense changes. Catalog rules pin an exact 40-character commit, and a SHA bump is a new reviewed PR to hermes-agent. To move the pin, run `python3 -I submissions/build.py --check` at the new `main` commit, then update `sha` and `version` together.
 
 ## Validate
 
@@ -21,7 +21,7 @@ Catalog CI runs the same check against the pinned tree:
 hermes plugins validate submissions/hermes/char --install-deps
 ```
 
-`char.yaml` itself passes hermes-agent's `scripts/validate_plugin_catalog.py` once `sha` is a real 40-character commit.
+`char.yaml` passes hermes-agent's `scripts/validate_plugin_catalog.py` and its pinned-entry check (`scripts/ci/catalog_validate_pinned_entries.py`), which clones this repository at the pin and runs the same validation.
 
 ## Open points
 

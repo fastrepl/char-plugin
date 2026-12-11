@@ -1,10 +1,9 @@
 # Draft of plugin-catalog/char.yaml for NousResearch/hermes-agent. Not submitted.
-# PLACEHOLDER: replace sha with the 40-character fastrepl/char-plugin main commit
-# that contains submissions/hermes/char, taken after the /mcp URL and MIT
-# relicense PRs have landed. The catalog loader rejects this value until then.
+# Pinned to fastrepl/char-plugin main at the merge of #3, after the /mcp URL
+# (#1) and MIT relicense (#2) changes; plugins/char there is plugin 0.4.1.
 name: char
 repo: https://github.com/fastrepl/char-plugin
-sha: "PLACEHOLDER-pin-a-40-char-fastrepl-char-plugin-commit"
+sha: 1b31de0103b4899dadc0a6e6241eff76f38f00e3
 subdir: submissions/hermes/char
 title: Char
 description: >-
