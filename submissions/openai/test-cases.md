@@ -4,7 +4,7 @@ OpenAI's initial MCP review needs exactly five positive and three negative test 
 
 ## Demo account
 
-The reviewer signs in with an email and password, with no MFA, email or SMS code, magic link or private network. The credentials go in the dashboard's **Review details** form, never in this repository or the ZIP. Before submitting, create this data in the account and run every case below against it:
+The reviewer signs in with an email and password, with no MFA, email or SMS code, magic link or private network. The credentials go in the dashboard's **Review details** form, never in this repository or the ZIP. Before submitting, sign in to the Char app with this account once, since that is what makes its Char account; without it Char's server refuses every call. Then create this data in the account and run every case below against it:
 
 1. A page titled **Q1 launch plan** with this body:
 
