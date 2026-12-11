@@ -6,7 +6,7 @@ Official hosted MCP server plugin and agent skill for **[Char](https://char.com)
 
 Connect **Claude Code, Codex, Cursor, OpenCode, Claude, and ChatGPT** to your Char workspace over Streamable HTTP with OAuth PKCE — no local server, API keys, or manual markdown sync required.
 
-- **Hosted MCP URL:** `https://api.char.com/v2/mcp` (Streamable HTTP, OAuth with PKCE)
+- **Hosted MCP URL:** `https://api.char.com/mcp` (Streamable HTTP, OAuth with PKCE)
 - **Setup guide:** [char.com/skills/char/references/setup.md](https://char.com/skills/char/references/setup.md)
 - **Handbook:** [docs.char.com/connect-agents](https://docs.char.com/connect-agents)
 - **Website:** [char.com](https://char.com)
@@ -18,7 +18,7 @@ In Char on Mac, open **Settings → Apps** and choose Claude Code, Cursor, ChatG
 ### Claude Code
 
 ```sh
-claude mcp add --transport http --scope user char https://api.char.com/v2/mcp
+claude mcp add --transport http --scope user char https://api.char.com/mcp
 ```
 
 Or via marketplace plugin:
@@ -33,7 +33,7 @@ Run `/mcp` in Claude Code, pick `char`, and sign in with OAuth.
 ### Codex
 
 ```sh
-codex mcp add char --url https://api.char.com/v2/mcp
+codex mcp add char --url https://api.char.com/mcp
 codex mcp login char
 ```
 
@@ -53,15 +53,15 @@ Add to `~/.cursor/mcp.json` or any Streamable HTTP MCP client:
   "mcpServers": {
     "char": {
       "type": "http",
-      "url": "https://api.char.com/v2/mcp"
+      "url": "https://api.char.com/mcp"
     }
   }
 }
 ```
 
-- **OpenCode:** add `"char": { "type": "remote", "url": "https://api.char.com/v2/mcp", "enabled": true }` to `~/.config/opencode/opencode.json` and run `opencode mcp auth char`.
-- **Claude (web & desktop):** Settings → Connectors → Add custom connector → `https://api.char.com/v2/mcp`.
-- **ChatGPT:** Add a custom MCP connector with `https://api.char.com/v2/mcp` and OAuth.
+- **OpenCode:** add `"char": { "type": "remote", "url": "https://api.char.com/mcp", "enabled": true }` to `~/.config/opencode/opencode.json` and run `opencode mcp auth char`.
+- **Claude (web & desktop):** Settings → Connectors → Add custom connector → `https://api.char.com/mcp`.
+- **ChatGPT:** Add a custom MCP connector with `https://api.char.com/mcp` and OAuth.
 
 ## Tools and scopes
 
@@ -76,6 +76,6 @@ Char's hosted MCP server exposes 20 default tools plus dynamic tool search (`too
 
 See the full [setup guide](plugins/char/skills/char/references/setup.md), [MCP reference](plugins/char/skills/char/references/mcp.md), and [Char CLI reference](plugins/char/skills/char/references/cli.md).
 
-## Version 0.4.0
+## Version 0.4.1
 
-Updates the hosted MCP endpoint from `https://char.com/api/mcp` (`0.2.x`, read-only) to `https://api.char.com/v2/mcp` (full read/write/delete/Schedule scopes with PKCE OAuth and dynamic client registration via `https://auth.char.com`) and ships the updated Char agent skill.
+Points every manifest, the MCP Registry entry and this guide at the hosted MCP's current address, `https://api.char.com/mcp`. Version 0.4.0 listed `https://api.char.com/v2/mcp`, which returns 404; if a client was set up with that address, change it to `https://api.char.com/mcp` and sign in again.
