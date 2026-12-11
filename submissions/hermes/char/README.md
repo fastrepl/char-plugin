@@ -12,7 +12,7 @@ The skill works through Char's hosted MCP server, which you add to Hermes yourse
 hermes mcp add char --url https://api.char.com/mcp --auth oauth
 ```
 
-Hermes opens a browser for you to sign in to Char and approve access. The server uses Streamable HTTP and OAuth with PKCE. See [setup](skills/char/references/setup.md) for details and troubleshooting.
+You need a Char account, which the Char app makes: if you're new to Char, download it at [char.com/download](https://char.com/download) and sign in there once first. Hermes opens a browser for you to sign in to Char and approve access. The server uses Streamable HTTP and OAuth with PKCE. See [setup](skills/char/references/setup.md) for details and troubleshooting.
 
 ## Install the skill
 

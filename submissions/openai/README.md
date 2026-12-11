@@ -26,7 +26,7 @@ python3 -I submissions/build.py --check
 | --- | --- |
 | Name (`displayName`) | Char |
 | Subtitle (`shortDescription`, 30 max) | Use your Char pages and todos |
-| Description (`longDescription`) | In `plugin.json`: what Char is, what ChatGPT can do with it, how sign-in scopes it to one account, and what it can't do |
+| Description (`longDescription`) | In `plugin.json`: what Char is, what ChatGPT can do with it, how sign-in scopes it to one account, that someone new to Char signs in to the Char app first, and what it can't do |
 | Developer | Fastrepl, Inc. (the directory shows the verified developer identity) |
 | Category | Productivity |
 | Icon (`logo`, `composerIcon`) | `assets/icon.png`, 512 × 512 PNG, from `plugins/char/assets` |

@@ -12,7 +12,8 @@ description: >-
   hosted MCP server. Portable Agent Plugins v1 package with one skill (plugin.json +
   skills/), no plugin code and no bundled MCP server; connect the server with
   hermes mcp add char --url https://api.char.com/mcp --auth oauth and sign in to Char in a
-  browser. Disclosure — skills-only, the package runs nothing; with the server connected,
+  browser (someone new to Char first downloads the Char app at https://char.com/download and
+  signs in there once). Disclosure — skills-only, the package runs nothing; with the server connected,
   the agent sends requests to api.char.com, which reads and writes the user's Char data
   with the access approved at sign-in; Hermes stores the OAuth token.
 maintainer: Fastrepl
