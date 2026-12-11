@@ -1,0 +1,29 @@
+# Draft of plugin-catalog/char.yaml for NousResearch/hermes-agent. Not submitted.
+# PLACEHOLDER: replace sha with the 40-character fastrepl/char-plugin main commit
+# that contains submissions/hermes/char, taken after the /mcp URL and MIT
+# relicense PRs have landed. The catalog loader rejects this value until then.
+name: char
+repo: https://github.com/fastrepl/char-plugin
+sha: "PLACEHOLDER-pin-a-40-char-fastrepl-char-plugin-commit"
+subdir: submissions/hermes/char
+title: Char
+description: >-
+  The Char skill (char:char) for Char, the AI notepad: teaches the agent to search and read
+  the user's Char pages, meetings and History and to write pages and todos through Char's
+  hosted MCP server. Portable Agent Plugins v1 package with one skill (plugin.json +
+  skills/), no plugin code and no bundled MCP server; connect the server with
+  hermes mcp add char --url https://api.char.com/mcp --auth oauth and sign in to Char in a
+  browser. Disclosure — skills-only, the package runs nothing; with the server connected,
+  the agent sends requests to api.char.com, which reads and writes the user's Char data
+  with the access approved at sign-in; Hermes stores the OAuth token.
+maintainer: Fastrepl
+tier: community
+category: tools
+docs_url: https://char.com/skills/char/references/setup.md
+version: "0.4.1"
+platforms: []
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []
