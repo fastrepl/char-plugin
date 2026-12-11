@@ -6,7 +6,7 @@ Connects an agent to Char's hosted MCP at `https://api.char.com/mcp` and install
 
 ## Setup
 
-Installing the plugin adds the server. The agent asks the user to sign in to Char the first time it connects. The full guide, with commands for each client, is [setup](skills/char/references/setup.md).
+Installing the plugin adds the server. The agent asks the user to sign in to Char the first time it connects. The user needs a Char account: if they're new to Char, they download it from [char.com/download](https://char.com/download) and sign in there once first. The full guide, with commands for each client, is [setup](skills/char/references/setup.md).
 
 Char also serves the skill files publicly, from this folder, at `https://char.com/skills/char/SKILL.md` and `https://char.com/skills/char/references/{setup,mcp,cli}.md`. Char shows the same files under **Settings → Skills → Use Char in other agents**. Edit them here only; both copies read this folder.
 

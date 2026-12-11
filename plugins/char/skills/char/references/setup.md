@@ -2,6 +2,8 @@
 
 Char's MCP server is hosted, so nothing runs on the user's computer. Add the server, have the user sign in to Char, check the connection, then install the Char skill.
 
+The user needs a Char account, and the Char app is what makes one. A user who is new to Char downloads it from `https://char.com/download` and signs in there once before connecting.
+
 ## 1. Add the MCP server
 
 - **URL:** `https://api.char.com/mcp`
@@ -50,7 +52,8 @@ Check the tool list too: the tools your client loaded from Char, which is the se
 If a call fails:
 
 - **404 on connect**: the client has an old address. Set it to exactly `https://api.char.com/mcp`.
-- **401 "Sign in to Char."**: the sign-in expired or never finished, or the user signed in with an account that doesn't use Char. Sign in again from the client, with the account the user signs in to the Char app with.
+- **401 "Sign in to Char."**: the sign-in expired or never finished. Sign in again from the client, with the account the user signs in to the Char app with.
+- **"Not allowed: this sign-in has no Char account yet."** on every call: the user signed in with an account that hasn't used the Char app. A user who is new to Char downloads it from `https://char.com/download`, signs in there once, then tries again. A user who already uses Char reconnects and signs in with the account they use in the Char app.
 - **403 `insufficient_scope`**: approve, or reconnect with, the scope the error names.
 - **"Char is temporarily unavailable."**: retry later.
 
