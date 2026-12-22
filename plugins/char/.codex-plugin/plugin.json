@@ -1,6 +1,6 @@
 {
   "name": "char",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Find, read and write the user's Char Pages, daily pages, meetings and todos through Char's hosted MCP.",
   "author": {
     "name": "Fastrepl",

@@ -1,10 +1,9 @@
 {
   "name": "char",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Find, read and write the user's Char Pages, daily pages, meetings and todos through Char's hosted MCP.",
   "author": {
-    "name": "Fastrepl",
-    "url": "https://char.com"
+    "name": "Fastrepl"
   },
   "homepage": "https://char.com/skills/char/references/setup.md",
   "repository": "https://github.com/fastrepl/char-plugin",
@@ -17,5 +16,5 @@
       "url": "https://api.char.com/mcp"
     }
   },
-  "logo": "https://raw.githubusercontent.com/fastrepl/char-plugin/v0.1.1/plugins/char/assets/icon.png"
+  "logo": "assets/icon.png"
 }
